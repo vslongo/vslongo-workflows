@@ -320,28 +320,30 @@ tx(s, [
   { text: "ERRO", options: { bold: true, ...status.erro } }, { text: " falha técnica" },
 ], { x: 0.6, y: 5.9, w: 12.13, h: 0.8, fontSize: 14, objectName: "Legenda de status" });
 
-s = slide("Somente título");
-s.addText("Protocolo de avaliação", { placeholder: "title" });
-const etapas = [
-  ["Robustez", "Proporção de planos com status ERRO em cada iteração"],
-  ["Desempenho", "Tempo de inferência por plano e do lote, tokens/s (metadados do Ollama)"],
-  ["Concordância", "Horário de atendimento contra oráculo estrutural: precisão, recall e Kappa"],
-  ["Análise de erros", "Todo apontamento diferente de OK conferido no texto do PDF"],
-];
-const cw = 2.65, gap = 0.51;
-etapas.forEach(([t, d], i) => {
-  const x = 0.6 + i * (cw + gap);
-  card(s, x, 1.9, cw, 3.6, `Cartão etapa ${i + 1}`);
-  s.addShape(pres.shapes.OVAL, { x: x + 0.3, y: 2.2, w: 0.8, h: 0.8, fill: { color: C.accent1 }, line: { type: "none" }, objectName: `Marcador etapa ${i + 1}` });
-  tx(s, String(i + 1), { x: x + 0.3, y: 2.2, w: 0.8, h: 0.8, fontSize: 20, bold: true, color: C.background1, align: "center", valign: "middle", objectName: `Número etapa ${i + 1}` });
-  tx(s, t, { x: x + 0.3, y: 3.2, w: cw - 0.5, h: 0.5, fontSize: 20, bold: true, color: C.text2, objectName: `Título etapa ${i + 1}` });
-  tx(s, d, { x: x + 0.3, y: 3.75, w: cw - 0.5, h: 1.6, fontSize: 16, objectName: `Descrição etapa ${i + 1}` });
-  if (i < etapas.length - 1)
-    s.addShape(pres.shapes.CHEVRON, { x: x + cw + 0.13, y: 3.5, w: 0.25, h: 0.4, fill: { color: C.accent3 }, line: { type: "none" }, objectName: `Seta etapa ${i + 1}` });
-});
-
 // ---- Desenvolvimento
-secao("04", "Desenvolvimento", "Arquitetura, fluxo de validação e interface");
+secao("04", "Desenvolvimento", "Processo, arquitetura, fluxo de validação e interface");
+
+s = slide("Somente título");
+s.addText("Processo de desenvolvimento: seis iterações", { placeholder: "title" });
+card(s, 0.6, 1.6, 3.9, 4.6, "Cartão ciclo");
+tx(s, "Ciclo de cada iteração", { x: 0.9, y: 1.85, w: 3.4, h: 0.45, fontSize: 18, bold: true, color: C.accent5, objectName: "Ciclo título" });
+tx(s, [
+  "Rodar a versão em todos os planos",
+  "Olhar resultados e falhas no n8n",
+  "Achar a causa do problema mais grave",
+  "Corrigir, versionar no Git e documentar",
+].map((t, i, a) => ({ text: t, options: { bullet: { type: "number" }, paraSpaceAfter: 12, breakLine: i < a.length - 1 } })),
+  { x: 0.9, y: 2.45, w: 3.4, h: 3.5, fontSize: 17, objectName: "Ciclo passos" });
+addTable(s, [
+  [hdr("Mês"), hdr("O que mudou"), hdr("ERRO")],
+  ["Maio", "1ª versão: o plano inteiro ia para o LLM", "86%"],
+  ["Julho", "12 critérios com o orientador; texto separado por seções; dashboard", "3%"],
+  ["Agosto", "Uma requisição por vez; Qwen2.5 7B; contexto maior", "69% e 49%"],
+  ["Setembro", "Regras no código: referências, objetivos e status geral", "0% e 17%"],
+  ["Outubro", "Otimização de memória: lote de 46 para 9 minutos", "0%"],
+  [dest("Novembro"), dest("Pastas locais no lugar do Google; execução com os 120 planos"), dest("—")],
+], { x: 4.85, y: 1.6, w: 7.88, colW: [1.4, 5.08, 1.4], fontSize: 14, color: C.text1, border: { type: "solid", pt: 0.75, color: "C9D6CC" }, rowH: 0.6, valign: "middle", margin: [0.04, 0.1, 0.04, 0.1], objectName: "Tabela de iterações" });
+fonte(s, "Elaborado pelo autor (2026).", 4.85, 6.3, 7.88);
 
 s = slide("Somente título");
 s.addText("Arquitetura do sistema", { placeholder: "title" });

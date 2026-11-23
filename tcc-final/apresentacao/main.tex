@@ -235,28 +235,41 @@
   {\bfseries\color{ifcvermelho}REPROVADO} algum AUSENTE \quad {\bfseries\color{ifccinza}ERRO} falha técnica
 \end{frame}
 
-\begin{frame}{Protocolo de avaliação}
-  \vspace{0.3cm}
-  \begin{tikzpicture}[x=1cm,y=1cm,
-      etapa/.style={fill=ifcclaro,rounded corners=2mm,minimum width=3.4cm,minimum height=3.9cm},
-      num/.style={circle,fill=ifcverde,text=white,font=\bfseries,minimum size=0.85cm,inner sep=0}]
-    \foreach \i/\t/\d in {
-        0/Robustez/{Proporção de planos com status ERRO em cada iteração},
-        1/Desempenho/{Tempo de inferência por plano e do lote, \textit{tokens}/s (metadados do Ollama)},
-        2/Concordância/{Horário de atendimento \textit{vs.} oráculo estrutural: precisão, \textit{recall}, Kappa},
-        3/Análise de erros/{Todo apontamento diferente de OK conferido no texto do PDF}} {
-      \pgfmathsetmacro{\x}{\i*3.62}
-      \node[etapa,anchor=north west] at (\x,0) {};
-      \node[num,anchor=north west] at (\x+0.3,-0.3) {\pgfmathparse{int(\i+1)}\pgfmathresult};
-      \node[anchor=north west,font=\bfseries,text=ifcescuro] at (\x+0.22,-1.35) {\t};
-      \node[anchor=north west,text width=2.95cm,align=left,font=\scriptsize] at (\x+0.22,-1.9) {\d};
-    }
-  \end{tikzpicture}
-\end{frame}
+% =====================================================================
+\secao[Processo, arquitetura, fluxo de validação e interface]{Desenvolvimento}
+% =====================================================================
 
-% =====================================================================
-\secao[Arquitetura, fluxo de validação e interface]{Desenvolvimento}
-% =====================================================================
+\begin{frame}{Processo de desenvolvimento: seis iterações}
+  \begin{columns}[T]
+    \begin{column}{0.33\textwidth}
+      \begin{cartao}[title={Ciclo de cada iteração}]
+        \footnotesize
+        \begin{enumerate}\setlength\itemsep{0.3em}
+          \item Rodar em todos os planos
+          \item Ver resultados e falhas
+          \item Achar a causa principal
+          \item Corrigir, versionar e documentar
+        \end{enumerate}
+      \end{cartao}
+    \end{column}
+    \begin{column}{0.63\textwidth}
+      \scriptsize
+      \renewcommand{\arraystretch}{1.25}
+      \begin{tabular}{L{1.3cm}L{5.4cm}L{1.3cm}}
+        \rowcolor{ifcescuro}
+        \textcolor{white}{\textbf{Mês}} & \textcolor{white}{\textbf{O que mudou}} & \textcolor{white}{\textbf{ERRO}} \\
+        Maio     & 1.ª versão: o plano inteiro ia para o LLM & 86\% \\
+        Julho    & 12 critérios com o orientador; texto separado por seções; \textit{dashboard} & 3\% \\
+        Agosto   & Uma requisição por vez; Qwen2.5 7B; contexto maior & 69\% e 49\% \\
+        Setembro & Regras no código: referências, objetivos e status geral & 0\% e 17\% \\
+        Outubro  & Otimização de memória: lote de 46 para 9 minutos & 0\% \\
+        \rowcolor{ifcclaro}
+        Novembro & Pastas locais no lugar do Google; execução com os 120 planos & --- \\
+      \end{tabular}
+      \fonte{Elaborado pelo autor (2026).}
+    \end{column}
+  \end{columns}
+\end{frame}
 
 \begin{frame}{Arquitetura do sistema}
   % ponytail: versão simplificada de ../figuras/arquitetura, legível no projetor
