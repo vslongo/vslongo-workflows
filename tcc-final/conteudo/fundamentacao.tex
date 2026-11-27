@@ -28,11 +28,11 @@ A capacidade de executar tarefas a partir de instruções, descrita acima, só s
 \mathrm{Attention}(Q, K, V) = \mathrm{softmax}\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V
 \end{equation}
 
-Como a atenção relaciona diretamente quaisquer duas posições da sequência, o \textit{Transformer} captura dependências de longa distância e permite paralelizar o treinamento, o que viabilizou o crescimento dos modelos para bilhões de parâmetros. Os modelos generativos, como os da família GPT e o Qwen utilizado neste trabalho, empregam apenas a pilha decodificadora e geram texto de forma autorregressiva, um \textit{token} por vez \cite{Brown2020, Qwen2024}. Durante a geração, as chaves e os valores já calculados são armazenados em um \textit{cache} (\textit{KV cache}) para não serem recomputados, e seu tamanho cresce linearmente com o comprimento do contexto, o que torna o contexto máximo um fator determinante do consumo de memória.
+Como a atenção relaciona diretamente quaisquer duas posições da sequência, o \textit{Transformer} captura dependências de longa distância e permite paralelizar o treinamento, o que viabilizou o crescimento dos modelos para bilhões de parâmetros. Os modelos generativos (como os da família GPT e o Qwen utilizado neste trabalho) empregam apenas a pilha decodificadora e geram texto de forma autorregressiva, um \textit{token} por vez \cite{Brown2020, Qwen2024}. Durante a geração, as chaves e os valores já calculados são armazenados em um \textit{cache} (\textit{KV cache}) para não serem recomputados, e seu tamanho cresce linearmente com o comprimento do contexto, o que torna o contexto máximo um fator determinante do consumo de memória.
 
 \subsection{Limitações dos LLMs}
 
-A mesma arquitetura que permite aos LLMs gerar texto fluente, um \textit{token} por vez, não garante que esse texto seja correto. Apesar da fluência, os LLMs apresentam limitações relevantes para aplicações de verificação. A principal é a alucinação, definida como a geração de conteúdo sem sentido ou infiel à fonte fornecida \cite{Ji2023}. Em um verificador de documentos, uma alucinação pode se manifestar como a afirmação de que uma seção está ausente quando ela existe, ou o contrário. Outra limitação é a sensibilidade à posição da informação: \citeonline{Liu2024} mostraram que o desempenho de LLMs em contextos longos cai quando a informação relevante está no meio da entrada, o que favorece entradas curtas e bem delimitadas. Os modelos também têm dificuldade com operações exatas, como contagens, e não têm acesso a normas institucionais específicas que não estejam presentes em seus dados de treinamento.
+A mesma arquitetura que permite aos LLMs gerar texto fluente, um \textit{token} por vez, não garante que esse texto seja correto. Apesar da fluência, os LLMs apresentam limitações relevantes para aplicações de verificação. A principal é a alucinação, definida como a geração de conteúdo sem sentido ou infiel à fonte fornecida \cite{Ji2023}. Em um verificador de documentos, uma alucinação pode se manifestar como a afirmação de que uma seção está ausente quando ela existe, ou o contrário. Outra limitação é a sensibilidade à posição da informação: \citeonline{Liu2024} mostraram que o desempenho de LLMs em contextos longos cai quando a informação relevante está no meio da entrada, o que favorece entradas curtas e bem delimitadas. Além disso, o conhecimento de um modelo se limita ao que estava em seus dados de treinamento e ao que é fornecido na entrada \cite{lewis2020}, de modo que normas institucionais específicas, como a Organização Didática do IFC, precisam ser fornecidas a ele. Neste trabalho, observou-se ainda dificuldade do modelo com operações exatas, como a contagem de referências, discutida na Seção \ref{sec:implementacao}.
 
 \section{Técnicas para respostas confiáveis}
 \label{sec:tecnicas}
@@ -47,7 +47,7 @@ A técnica mais direta atua sobre as instruções fornecidas ao modelo. A engenh
 
 Na contextualização normativa, o conhecimento que o modelo deve usar é escrito diretamente no \textit{prompt}. Quando esse conhecimento é extenso demais para isso, ele pode ser buscado automaticamente. É o que faz a Geração Aumentada por Recuperação (\textit{Retrieval-Augmented Generation}, RAG), proposta por \citeonline{lewis2020}, combina um modelo gerador com um mecanismo de busca: antes de responder, o sistema recupera de uma base externa, normalmente indexada por vetores de \textit{embeddings}, os trechos mais relevantes para a pergunta e os fornece ao modelo como contexto. A técnica reduz alucinações e permite usar conhecimento atualizado ou específico de uma organização sem retreinar o modelo \cite{lewis2020, Gao2023}.
 
-A RAG é especialmente vantajosa quando a base de conhecimento é grande demais para caber no contexto do modelo. No problema tratado aqui, o conhecimento normativo necessário para avaliar um plano se resume a doze regras curtas, que ocupam poucas centenas de \textit{tokens}. Nesse cenário, incluir todas as regras diretamente no \textit{prompt} produz o mesmo efeito de fundamentação da RAG, com menos componentes e sem o risco de a etapa de recuperação deixar de trazer uma regra relevante. Por isso, o sistema desenvolvido adota a contextualização normativa direta, e a RAG com base vetorial é apontada como evolução para quando o sistema precisar consultar documentos extensos, como o PPC completo (Seção \ref{sec:futuros}).
+A RAG foi proposta para tarefas que dependem de bases de conhecimento extensas, como a Wikipédia inteira, que não cabem no contexto do modelo \cite{lewis2020}. A qualidade da resposta, nesse caso, passa a depender também da etapa de recuperação: \citeonline{Gao2023} apontam, entre os problemas conhecidos da técnica, a recuperação de trechos irrelevantes e a perda de trechos relevantes. No problema tratado aqui, o conhecimento normativo necessário para avaliar um plano se resume a doze regras curtas, que ocupam poucas centenas de \textit{tokens} e cabem integralmente no \textit{prompt}. Nesse cenário, optou-se por fornecer todas as regras ao modelo em toda requisição, o que dispensa a base vetorial e elimina a possibilidade de uma regra relevante deixar de ser recuperada. Por isso, o sistema desenvolvido adota a contextualização normativa direta, e a RAG com base vetorial é apontada como evolução para quando o sistema precisar consultar documentos extensos, como o PPC completo (Seção \ref{sec:futuros}).
 
 \subsection{Geração estruturada}
 
@@ -147,9 +147,9 @@ Mais próximo do contexto deste trabalho, \citeonline{Vieira2025} realizaram uma
 
 Por fim, \citeonline{VieiraFilho2024} aplica técnicas de PLN em Python à recomendação de conteúdo educacional em português. Embora não trate de processos administrativos, o trabalho demonstra a viabilidade dessas técnicas sobre textos acadêmicos no idioma, condição necessária para a abordagem adotada aqui.
 
-A Tabela \ref{tab:relacionados} sintetiza a comparação entre os sete trabalhos descritos nesta seção e a proposta deste trabalho. A análise bibliométrica de \citeonline{Metli2023} não foi incluída na comparação por tratar do volume de publicações sobre o tema, e não de uma aplicação específica de IA.
+O Quadro \ref{tab:relacionados} sintetiza a comparação entre os sete trabalhos descritos nesta seção e a proposta deste trabalho. A análise bibliométrica de \citeonline{Metli2023} não foi incluída na comparação por tratar do volume de publicações sobre o tema, e não de uma aplicação específica de IA.
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \caption{Comparação entre os trabalhos relacionados e este trabalho}
 \label{tab:relacionados}
@@ -168,6 +168,6 @@ A Tabela \ref{tab:relacionados} sintetiza a comparação entre os sete trabalhos
 \textbf{Este trabalho} & \textbf{Validação de planos de ensino} & \textbf{Sistema e estudo de caso} & \textbf{IFC Videira} & \textbf{Sim, implementado e avaliado} \\ \bottomrule
 \end{tabular}
 \legend{Fonte: Elaborado pelo autor (2026).}
-\end{table}
+\end{quadro}
 
 Os trabalhos revisados confirmam o interesse crescente pela IA na educação, mas tratam a gestão administrativa de forma conceitual ou a apontam como lacuna. Nenhum deles implementa e avalia um sistema para a verificação de planos de ensino frente a normas institucionais. Este trabalho busca contribuir para preencher essa lacuna com uma solução implementada, de baixo custo, executada localmente e avaliada sobre documentos reais de um Instituto Federal da região Sul.

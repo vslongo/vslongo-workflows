@@ -31,9 +31,9 @@ A avaliação detalhada descrita na Seção \ref{sec:protocolo} usa esse corpus 
 \section{Critérios de avaliação}
 \label{sec:criterios}
 
-Sobre cada plano do corpus, o sistema verifica um conjunto de critérios. Esses critérios foram definidos a partir dos elementos exigidos pela Organização Didática \cite{ifc2022} e das orientações do orientador deste trabalho, que sugeriu a lista inicial de itens a verificar e participou dos ajustes posteriores. Dois ajustes merecem registro. O item ``adequação à ementa'' foi incorporado ao critério de coerência, por se sobrepor a ele. A exigência de que os procedimentos de avaliação mencionassem a interdisciplinaridade foi removida, pois as primeiras execuções mostraram que ela levava o modelo a reprovar planos que descreviam adequadamente seus instrumentos de avaliação. Os doze critérios resultantes e suas regras estão na Tabela \ref{tab:criterios}.
+Sobre cada plano do corpus, o sistema verifica um conjunto de critérios. Esses critérios foram definidos a partir dos elementos exigidos pela Organização Didática \cite{ifc2022} e das sugestões do professor orientador deste trabalho, que propôs a lista inicial de itens a verificar e participou dos ajustes posteriores. Dois ajustes merecem registro. O item ``adequação à ementa'' foi incorporado ao critério de coerência, por se sobrepor a ele. A exigência de que os procedimentos de avaliação mencionassem a interdisciplinaridade foi removida, pois as primeiras execuções mostraram que ela levava o modelo a reprovar planos que descreviam adequadamente seus instrumentos de avaliação. Os doze critérios resultantes e suas regras estão no Quadro \ref{tab:criterios}.
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \caption{Critérios de avaliação e regras de conformidade}
 \label{tab:criterios}
@@ -56,15 +56,15 @@ Referências & No mínimo 3 referências básicas e 5 complementares & Regra \\
 Coerência & Objetivos, metodologia e avaliação compatíveis entre si & LLM \\ \bottomrule
 \end{tabular}
 \legend{Fonte: Elaborado pelo autor (2026), com base em \citeonline{ifc2022}.}
-\end{table}
+\end{quadro}
 
 Cada critério recebe um entre três status: OK, quando atende à regra; INCOMPLETO, quando há conteúdo relacionado que não atende à regra; e AUSENTE, quando o campo está vazio ou sem relação com o critério. O plano recebe um status geral: OK, se todos os critérios estão OK; PENDENTE, se há ao menos um critério INCOMPLETO e nenhum AUSENTE; e REPROVADO, se há ao menos um critério AUSENTE. Falhas técnicas que impeçam a avaliação geram o status ERRO.
 
 \section{Ambiente experimental}
 
-Para que os resultados de desempenho possam ser interpretados e reproduzidos, é preciso registrar o equipamento em que foram obtidos. Todas as execuções foram realizadas em um computador portátil, com os componentes descritos na Tabela \ref{tab:ambiente}. O modelo de linguagem foi executado inteiramente no equipamento local, sem envio dos documentos a serviços de IA externos.
+Para que os resultados de desempenho possam ser interpretados e reproduzidos, é preciso registrar o equipamento em que foram obtidos. Todas as execuções foram realizadas em um computador portátil, com os componentes descritos no Quadro \ref{tab:ambiente}. O modelo de linguagem foi executado inteiramente no equipamento local, sem envio dos documentos a serviços de IA externos.
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \caption{Ambiente experimental}
 \label{tab:ambiente}
@@ -85,22 +85,51 @@ Otimizações do Ollama & \textit{FlashAttention} ativado; \textit{KV cache} qua
 Armazenamento & Google Drive (planos) e Google Sheets (resultados) nas execuções avaliadas; pastas locais na versão final (Seção \ref{sec:apresentacao}) \\ \bottomrule
 \end{tabular}
 \legend{Fonte: Elaborado pelo autor (2026).}
-\end{table}
+\end{quadro}
 
-A temperatura de 0,1 foi escolhida para tornar as respostas praticamente determinísticas, característica desejável em uma tarefa de verificação, na qual o mesmo documento deve receber a mesma avaliação em execuções diferentes.
+Em modelos generativos, a temperatura controla a aleatoriedade da escolha de cada \textit{token}: valores baixos concentram a escolha nos \textit{tokens} mais prováveis \cite{Jurafsky2025}. A temperatura de 0,1 foi escolhida para tornar as respostas pouco variáveis, característica desejável em uma tarefa de verificação, na qual o mesmo documento deve receber a mesma avaliação em execuções diferentes.
 
 \section{Protocolo de avaliação}
 \label{sec:protocolo}
 
-Definidos o corpus, os critérios e o ambiente, resta descrever como o sistema foi avaliado, o que corresponde ao quarto objetivo específico. A avaliação foi organizada em quatro dimensões, cada uma com uma fonte de dados e uma medida próprias, descritas a seguir.
+Definidos o corpus, os critérios e o ambiente, resta descrever como o sistema foi avaliado, o que corresponde ao quarto objetivo específico. A avaliação foi organizada em quatro dimensões: robustez técnica, desempenho computacional, concordância com oráculo estrutural e análise de erros.
 
-Robustez técnica. Neste trabalho, robustez técnica é a capacidade do sistema de processar todos os planos do lote sem falhas que impeçam a avaliação, como respostas vazias, JSON inválido ou estouro do tempo limite. Ela foi medida pela proporção de planos que receberam o status ERRO em cada execução sobre o corpus, acompanhada do motivo da falha registrado pelo sistema. Como a planilha de resultados usada durante o desenvolvimento acumulou todas as execuções, foi possível reconstruir a evolução dessa proporção ao longo das iterações de desenvolvimento e associar cada queda a uma correção específica.
+A escolha dessas dimensões partiu do problema de pesquisa, que pergunta se o sistema pode apoiar a conferência dos planos indicando de forma confiável os itens que exigem revisão. Responder a essa pergunta exige saber, primeiro, se o sistema funciona sobre documentos reais e em quanto tempo e, depois, se o que ele aponta está correto. Para as duas primeiras questões, foram adotadas características de qualidade do modelo da ISO/IEC 25010 \cite{ISO25010}, a mesma norma usada para organizar os requisitos não funcionais (Seção \ref{sec:rnf}): da confiabilidade, em especial da tolerância a falhas, deriva a dimensão de robustez técnica; da eficiência de desempenho, em especial do comportamento em relação ao tempo, deriva a de desempenho computacional. A correção dos apontamentos corresponde à adequação funcional da mesma norma. Como os apontamentos são produzidos por um LLM, ela foi medida pela comparação com uma referência independente do modelo, como recomendam os estudos sobre LLMs usados como avaliadores \cite{Zheng2023, Chang2024}, por meio das métricas de classificação da Seção \ref{sec:metricas}, o que dá origem à dimensão de concordância com oráculo estrutural. Por fim, a análise de erros complementa as métricas: com poucos casos não conformes, os números indicam quantos erros ocorreram, mas não sua causa, e é a causa de cada erro que orienta as correções em um processo de desenvolvimento iterativo. O Quadro \ref{tab:dimensoes} resume as quatro dimensões, que são descritas a seguir.
 
-Desempenho computacional. Para cada requisição ao modelo, o Ollama informa o número de \textit{tokens} de entrada e de saída e o tempo gasto em cada fase. Esses metadados, preservados no histórico de execuções do n8n, foram usados para calcular o tempo de inferência por plano, a velocidade de geração em \textit{tokens} por segundo e o tempo total de processamento do lote.
+\begin{quadro}[H]
+\centering
+\caption{Dimensões da avaliação do sistema}
+\label{tab:dimensoes}
+\footnotesize
+\begin{tabular}{@{}L{2.8cm}L{4.1cm}L{3.0cm}L{4.5cm}@{}}
+\toprule
+\rowcolor[HTML]{EFEFEF}
+\textbf{Dimensão} & \textbf{Questão avaliada} & \textbf{Base} & \textbf{Medida} \\ \midrule
+Robustez técnica & O sistema processa todos os planos sem falhas? & ISO/IEC 25010: confiabilidade & Proporção de planos com status ERRO em cada execução \\
+Desempenho computacional & O lote é processado em tempo compatível com o uso real? & ISO/IEC 25010: eficiência de desempenho & Tempo de inferência por plano, velocidade de geração e tempo total do lote \\
+Concordância com oráculo estrutural & Os apontamentos coincidem com uma referência independente do modelo? & ISO/IEC 25010: adequação funcional; métricas de classificação & Precisão, \textit{recall}, $F_1$, acurácia e Kappa de Cohen \\
+Análise de erros & Por que o sistema erra e como corrigir? & Processo iterativo de desenvolvimento & Confronto de cada apontamento com o texto do PDF e identificação da causa \\ \bottomrule
+\end{tabular}
+\legend{Fonte: Elaborado pelo autor (2026), com base em \citeonline{ISO25010}, \citeonline{Chang2024} e \citeonline{Sokolova2009}.}
+\end{quadro}
 
-Concordância com oráculo estrutural. Para o critério de horário de atendimento, a presença de conteúdo pode ser verificada de forma objetiva no texto extraído: no modelo do SIGAA, o rótulo ``Horário de Atendimento'' é seguido imediatamente pela seção ``Programa'', e o texto entre os dois indica se o campo foi preenchido. Esse oráculo estrutural, implementado no \textit{script} do Apêndice \ref{ap:analise}, serve como referência independente do modelo de linguagem para o cálculo das métricas da Seção \ref{sec:metricas}. Para os critérios de referências e de objetivos, avaliados por regras determinísticas, verificou-se por amostragem, no texto extraído, se as contagens e detecções correspondiam ao conteúdo dos documentos.
+\subsection{Robustez técnica}
 
-Análise de erros. Todos os planos com algum critério diferente de OK na execução final foram confrontados com o texto extraído do PDF, classificando cada apontamento como correto ou incorreto e identificando a causa dos erros.
+Neste trabalho, robustez técnica é a capacidade do sistema de processar todos os planos do lote sem falhas que impeçam a avaliação, como respostas vazias, JSON inválido ou estouro do tempo limite. Ela foi medida pela proporção de planos que receberam o status ERRO em cada execução sobre o corpus, acompanhada do motivo da falha registrado pelo sistema. Como a planilha de resultados usada durante o desenvolvimento acumulou todas as execuções, foi possível reconstruir a evolução dessa proporção ao longo das iterações de desenvolvimento e associar cada queda a uma correção específica.
+
+\subsection{Desempenho computacional}
+
+Para cada requisição ao modelo, o Ollama informa o número de \textit{tokens} de entrada e de saída e o tempo gasto em cada fase. Esses metadados, preservados no histórico de execuções do n8n, foram usados para calcular o tempo de inferência por plano, a velocidade de geração em \textit{tokens} por segundo e o tempo total de processamento do lote.
+
+\subsection{Concordância com oráculo estrutural}
+
+Para o critério de horário de atendimento, a presença de conteúdo pode ser verificada de forma objetiva no texto extraído: no modelo do SIGAA, o rótulo ``Horário de Atendimento'' é seguido imediatamente pela seção ``Programa'', e o texto entre os dois indica se o campo foi preenchido. Esse oráculo estrutural, implementado no \textit{script} do Apêndice \ref{ap:analise}, serve como referência independente do modelo de linguagem para o cálculo das métricas da Seção \ref{sec:metricas}. Para os critérios de referências e de objetivos, avaliados por regras determinísticas, verificou-se por amostragem, no texto extraído, se as contagens e detecções correspondiam ao conteúdo dos documentos.
+
+\subsection{Análise de erros}
+
+Todos os planos com algum critério diferente de OK na execução final foram confrontados com o texto extraído do PDF, classificando cada apontamento como correto ou incorreto e identificando a causa dos erros.
+
+\subsection{Comparação com avaliadores humanos}
 
 Para os critérios que dependem de interpretação, como metodologia e coerência, não existe oráculo estrutural, e a referência adequada é o parecer de avaliadores humanos. O protocolo previsto para essa comparação consiste em: (i) solicitar a membros do NDE que classifiquem, de forma independente e sem acesso à saída do sistema, cada critério de cada plano; (ii) consolidar os pareceres em uma referência única, resolvendo divergências por consenso; e (iii) calcular, por critério, precisão, \textit{recall}, $F_1$ e Kappa de Cohen entre o sistema e a referência. Os artefatos necessários para executar esse protocolo, a planilha de anotação e o \textit{script} de cálculo das métricas, foram produzidos e estão descritos no Apêndice \ref{ap:analise}. A realização da anotação pelo NDE não coube no período deste trabalho e é discutida como limitação no Capítulo \ref{cap:conclusao}.
 

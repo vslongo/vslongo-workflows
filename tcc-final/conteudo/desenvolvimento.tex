@@ -8,11 +8,11 @@ Este capítulo documenta o sistema desenvolvido. A Seção \ref{sec:apresentacao
 
 O sistema desenvolvido é um conjunto de dois fluxos de automação executados na plataforma n8n, apoiados por um servidor de modelos de linguagem local. O fluxo de validação lê os planos de ensino em PDF de uma pasta local, extrai e segmenta o texto de cada plano, solicita ao modelo de linguagem a avaliação dos critérios, aplica regras determinísticas sobre a resposta e grava o resultado de cada plano em um arquivo JSON, em outra pasta local. O fluxo do \textit{dashboard} lê esses arquivos e gera, a cada acesso, uma página HTML com os indicadores do lote, o detalhamento de cada plano e a exportação dos resultados em CSV.
 
-A Figura \ref{fig:arquitetura} apresenta a arquitetura da solução. Os dois serviços próprios, n8n e Ollama, são executados em contêineres Docker orquestrados por um arquivo Docker Compose e se comunicam por uma rede interna. O Ollama tem acesso à GPU do computador hospedeiro, onde o modelo Qwen2.5 é carregado. Duas pastas do computador hospedeiro são montadas no contêiner do n8n: a pasta \texttt{planos}, repositório de entrada onde a coordenação deposita os PDFs, e a pasta \texttt{resultados}, onde o sistema grava as validações. Dessa forma, o sistema não depende de serviços externos nem de credenciais, e a implantação se resume a iniciar os contêineres, importar os fluxos e copiar os planos para a pasta de entrada. Até a penúltima iteração, a entrada e a saída usavam o Google Drive e o Google Sheets, acessados por OAuth 2.0. Essa configuração exigia, a cada implantação, criar um projeto no Google Cloud, ativar as APIs, configurar a tela de consentimento e cadastrar as credenciais no n8n, etapa apontada na revisão do orientador como complexa demais para a adoção do sistema, e por isso foi substituída pelo armazenamento local.
+A Figura \ref{fig:arquitetura} apresenta os componentes da solução, a forma como estão implantados e, numerado de 1 a 6, o caminho percorrido pelos dados, da leitura dos PDFs até a consulta no navegador. Os dois serviços próprios, n8n e Ollama, são executados em contêineres Docker orquestrados por um arquivo Docker Compose e se comunicam por uma rede interna. O Ollama tem acesso à GPU do computador hospedeiro, onde o modelo Qwen2.5 é carregado. Duas pastas do computador hospedeiro são montadas no contêiner do n8n: a pasta \texttt{planos}, repositório de entrada onde a coordenação deposita os PDFs, e a pasta \texttt{resultados}, onde o sistema grava as validações. Dessa forma, o sistema não depende de serviços externos nem de credenciais, e a implantação se resume a iniciar os contêineres, importar os fluxos e copiar os planos para a pasta de entrada. Até a penúltima iteração, a entrada e a saída usavam o Google Drive e o Google Sheets, acessados por OAuth 2.0. Essa configuração exigia, a cada implantação, criar um projeto no Google Cloud, ativar as APIs, configurar a tela de consentimento e cadastrar as credenciais no n8n, etapa complexa demais para a adoção do sistema pela coordenação, e por isso foi substituída pelo armazenamento local.
 
 \begin{figure}[htbp]
 \centering
-\caption{Arquitetura do sistema}
+\caption{Componentes do sistema e fluxo de dados}
 \label{fig:arquitetura}
 \input{figuras/arquitetura}
 \legend{Fonte: Elaborado pelo autor (2026).}
@@ -25,9 +25,9 @@ Três princípios orientaram o projeto. O primeiro é a divisão de trabalho ent
 
 A solução apresentada na seção anterior não foi definida de uma só vez, mas construída ao longo de várias versões. O desenvolvimento seguiu um processo iterativo e incremental, no qual o sistema é construído em versões sucessivas e cada versão é avaliada antes de orientar a seguinte \cite{Sommerville2016, Pressman2016}. A escolha se justifica pelo caráter exploratório do projeto: não era possível prever, antes de executar o sistema sobre planos reais, como o modelo de linguagem se comportaria diante dos documentos, quais regras seriam ambíguas ou quais limites de infraestrutura seriam atingidos. Em linha com os valores do Manifesto Ágil \cite{Beck2001}, privilegiou-se ter software funcionando desde a primeira iteração e responder às mudanças identificadas nas execuções, em vez de seguir um plano fechado.
 
-Cada iteração seguiu o mesmo ciclo: (i) executar a versão corrente sobre o corpus completo; (ii) inspecionar, nos resultados gravados e no histórico de execuções do n8n, os resultados e as falhas; (iii) identificar a causa raiz do problema mais grave; e (iv) implementar e documentar a correção. O código dos fluxos, exportado do n8n em formato JSON, e a configuração da infraestrutura foram versionados com Git em um repositório no GitHub, e um arquivo de documentação registrou as instruções de instalação e os problemas conhecidos com suas soluções. A Tabela \ref{tab:iteracoes} resume as iterações realizadas.
+Cada iteração seguiu o mesmo ciclo: (i) executar a versão corrente sobre o corpus completo; (ii) inspecionar, nos resultados gravados e no histórico de execuções do n8n, os resultados e as falhas; (iii) identificar a causa raiz do problema mais grave; e (iv) implementar e documentar a correção. O código dos fluxos, exportado do n8n em formato JSON, e a configuração da infraestrutura foram versionados com Git em um repositório no GitHub, e um arquivo de documentação registrou as instruções de instalação e os problemas conhecidos com suas soluções. O Quadro \ref{tab:iteracoes} resume as iterações realizadas.
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \caption{Iterações de desenvolvimento}
 \label{tab:iteracoes}
@@ -44,16 +44,16 @@ Outubro/2026 & Segmentação ancorada no início da linha; contexto de 8.192 \te
 Novembro/2026 & Armazenamento local: planos lidos de uma pasta e resultados gravados em arquivos JSON, em substituição ao Google Drive e ao Google Sheets; exportação em CSV e abertura do PDF pelo \textit{dashboard} & Teste funcional do fluxo, sem nova execução sobre o corpus \\ \bottomrule
 \end{tabular}
 \legend{Fonte: Elaborado pelo autor (2026), com base no histórico de execuções e na planilha de resultados.}
-\end{table}
+\end{quadro}
 
 Os problemas encontrados em cada iteração e o efeito das correções são analisados na Seção \ref{sec:res-robustez}.
 
 \section{Requisitos Funcionais}
 \label{sec:rf}
 
-Os requisitos funcionais descrevem os serviços que o sistema deve oferecer \cite{Sommerville2016}. Eles foram levantados a partir do processo manual de conferência e refinados ao longo das iterações. A Tabela \ref{tab:rf} apresenta os requisitos funcionais implementados.
+Os requisitos funcionais descrevem os serviços que o sistema deve oferecer \cite{Sommerville2016}. Eles foram levantados a partir do processo manual de conferência e refinados ao longo das iterações. O Quadro \ref{tab:rf} apresenta os requisitos funcionais implementados.
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \caption{Requisitos funcionais}
 \label{tab:rf}
@@ -66,7 +66,7 @@ RF01 & O sistema deve ler os arquivos PDF de uma pasta local configurada, ignora
 RF02 & O sistema deve extrair o texto de cada plano de ensino em PDF. \\
 RF03 & O sistema deve segmentar o texto nas seções do plano: identificação, ementa, metodologia, procedimentos de avaliação, horário de atendimento, objetivo geral, objetivos específicos, conteúdo programático, cronograma, avaliações e referências. \\
 RF04 & O sistema deve contar as referências básicas e complementares de cada plano. \\
-RF05 & O sistema deve avaliar os doze critérios da Tabela \ref{tab:criterios}, atribuindo a cada um o status OK, INCOMPLETO ou AUSENTE e uma observação. \\
+RF05 & O sistema deve avaliar os doze critérios do Quadro \ref{tab:criterios}, atribuindo a cada um o status OK, INCOMPLETO ou AUSENTE e uma observação. \\
 RF06 & O sistema deve calcular o status geral do plano (OK, PENDENTE ou REPROVADO) a partir dos status dos critérios. \\
 RF07 & O sistema deve registrar o status ERRO e o motivo da falha quando não for possível avaliar um plano. \\
 RF08 & O sistema deve gravar o resultado de cada plano em um arquivo na pasta de resultados, com data e hora da validação e o \textit{link} para o PDF original. \\
@@ -78,14 +78,14 @@ RF13 & O sistema deve permitir trocar o modelo de linguagem utilizado, inclusive
 RF14 & O \textit{dashboard} deve permitir exportar todos os resultados em formato CSV. \\ \bottomrule
 \end{tabular}
 \legend{Fonte: Elaborado pelo autor (2026).}
-\end{table}
+\end{quadro}
 
 \section{Requisitos Não Funcionais}
 \label{sec:rnf}
 
-Enquanto os requisitos funcionais definem o que o sistema faz, os requisitos não funcionais expressam restrições e qualidades do sistema \cite{Sommerville2016}. Eles foram organizados segundo as características de qualidade da norma ISO/IEC 25010 \cite{ISO25010} e estão na Tabela \ref{tab:rnf}.
+Enquanto os requisitos funcionais definem o que o sistema faz, os requisitos não funcionais expressam restrições e qualidades do sistema \cite{Sommerville2016}. Eles foram organizados segundo as características de qualidade da norma ISO/IEC 25010 \cite{ISO25010} e estão no Quadro \ref{tab:rnf}.
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \caption{Requisitos não funcionais}
 \label{tab:rnf}
@@ -96,7 +96,7 @@ Enquanto os requisitos funcionais definem o que o sistema faz, os requisitos nã
 \textbf{Nº} & \textbf{Característica} & \textbf{Descrição do Requisito Não Funcional} \\ \midrule
 RNF01 & Segurança & O conteúdo dos planos não deve ser enviado a serviços externos de IA na configuração padrão; o modelo deve ser executado localmente. \\
 RNF02 & Segurança & Os fluxos devem ter acesso apenas às pastas de planos e de resultados, e a configuração padrão não deve depender de credenciais de serviços externos. \\
-RNF03 & Eficiência de desempenho & O sistema deve validar um lote de 30 planos em menos de 30 minutos no ambiente da Tabela \ref{tab:ambiente}. \\
+RNF03 & Eficiência de desempenho & O sistema deve validar um lote de 30 planos em menos de 30 minutos no ambiente do Quadro \ref{tab:ambiente}. \\
 RNF04 & Eficiência de desempenho & O sistema deve operar com uma GPU de 6 GB de VRAM. \\
 RNF05 & Confiabilidade & A falha na avaliação de um plano não deve interromper o processamento dos demais. \\
 RNF06 & Confiabilidade & Requisições ao modelo devem ser repetidas até 3 vezes em caso de falha, com limite de tempo por requisição. \\
@@ -108,14 +108,14 @@ RNF11 & Manutenibilidade & As regras de avaliação e o modelo devem ser configu
 RNF12 & Manutenibilidade & Os fluxos e a infraestrutura devem ser versionados em repositório Git. \\ \bottomrule
 \end{tabular}
 \legend{Fonte: Elaborado pelo autor (2026).}
-\end{table}
+\end{quadro}
 
 \section{Atores do Sistema}
 \label{sec:atores}
 
-Os requisitos descritos nas seções anteriores atendem a diferentes perfis de usuário. A Tabela \ref{tab:atores} apresenta esses usuários e o que cada um pode fazer no sistema. Além deles, o agendador do n8n atua como ator temporal, disparando a validação diariamente.
+Os requisitos descritos nas seções anteriores atendem a diferentes perfis de usuário. O Quadro \ref{tab:atores} apresenta esses usuários e o que cada um pode fazer no sistema. Além deles, o agendador do n8n atua como ator temporal, disparando a validação diariamente.
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \caption{Atores do sistema}
 \label{tab:atores}
@@ -129,7 +129,7 @@ US2 & Docente & Consulta o resultado do próprio plano no \textit{dashboard}, id
 US3 & Administrador técnico & Instala e mantém a infraestrutura, configura as pastas de planos e de resultados e o modelo de linguagem, e acompanha as execuções no n8n. \\ \bottomrule
 \end{tabular}
 \legend{Fonte: Elaborado pelo autor (2026).}
-\end{table}
+\end{quadro}
 
 \section{Regras de Negócio}
 \label{sec:rn}
@@ -150,9 +150,9 @@ Além do que cada ator pode fazer, é preciso definir como o sistema deve decidi
 \section{Histórias de Usuário}
 \label{sec:historias}
 
-Os requisitos, os atores e as regras de negócio foram reunidos, do ponto de vista dos usuários, em histórias de usuário. As histórias de usuário descrevem funcionalidades do ponto de vista de quem as utiliza, no formato ``como \textless papel\textgreater, quero \textless funcionalidade\textgreater, para \textless benefício\textgreater'', acompanhadas de critérios de aceitação \cite{Cohn2004}. A Tabela \ref{tab:historias} relaciona as histórias que representam o escopo implementado.
+Os requisitos, os atores e as regras de negócio foram reunidos, do ponto de vista dos usuários, em histórias de usuário. As histórias de usuário descrevem funcionalidades do ponto de vista de quem as utiliza, no formato ``como \textless papel\textgreater, quero \textless funcionalidade\textgreater, para \textless benefício\textgreater'', acompanhadas de critérios de aceitação \cite{Cohn2004}. O Quadro \ref{tab:historias} relaciona as histórias que representam o escopo implementado.
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \caption{Histórias de usuário}
 \label{tab:historias}
@@ -173,7 +173,7 @@ HU09 & Como administrador, quero trocar o modelo de linguagem em um único lugar
 HU10 & Como coordenador, quero levar os resultados para uma planilha eletrônica, para filtrá-los e compartilhá-los. & O \textit{dashboard} oferece o \textit{download} de um arquivo CSV com todos os resultados. (RF14) \\ \bottomrule
 \end{tabular}
 \legend{Fonte: Elaborado pelo autor (2026).}
-\end{table}
+\end{quadro}
 
 \section{Modelagem do Banco de Dados}
 \label{sec:bd}
@@ -190,9 +190,9 @@ A Figura \ref{fig:dados} apresenta o modelo conceitual dos dados. Um plano de en
 \legend{Fonte: Elaborado pelo autor (2026).}
 \end{figure}
 
-Na implementação, esse modelo é desnormalizado em um único registro por plano, em que os doze resultados de critério são representados por pares de campos (status e observação), totalizando 29 campos, descritos na Tabela \ref{tab:colunas}. A desnormalização simplifica a gravação, feita com a escrita de um único arquivo por plano, e a leitura pelo \textit{dashboard}. Como o arquivo de um plano é sobrescrito a cada nova validação, a pasta reflete sempre o resultado mais recente de cada plano, sem registros duplicados. Durante o desenvolvimento, quando os resultados eram gravados no Google Sheets, cada execução acrescentava novas linhas sem apagar as anteriores, e foi esse histórico acumulado que permitiu reconstruir a evolução do sistema apresentada no Capítulo \ref{cap:resultados}.
+Na implementação, esse modelo é desnormalizado em um único registro por plano, em que os doze resultados de critério são representados por pares de campos (status e observação), totalizando 29 campos, descritos no Quadro \ref{tab:colunas}. A desnormalização simplifica a gravação, feita com a escrita de um único arquivo por plano, e a leitura pelo \textit{dashboard}. Como o arquivo de um plano é sobrescrito a cada nova validação, a pasta reflete sempre o resultado mais recente de cada plano, sem registros duplicados. Durante o desenvolvimento, quando os resultados eram gravados no Google Sheets, cada execução acrescentava novas linhas sem apagar as anteriores, e foi esse histórico acumulado que permitiu reconstruir a evolução do sistema apresentada no Capítulo \ref{cap:resultados}.
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \caption{Estrutura do registro de resultado de cada plano}
 \label{tab:colunas}
@@ -210,12 +210,12 @@ Observação Geral & Texto & Resumo em uma frase ou motivo da falha \\
 \textless Critério\textgreater{} Obs (12 campos) & Texto & Justificativa do status do critério \\ \bottomrule
 \end{tabular}
 \legend{Fonte: Elaborado pelo autor (2026).}
-\end{table}
+\end{quadro}
 
 \section{Diagramas}
 \label{sec:diagramas}
 
-Definidos os requisitos e os dados, esta seção apresenta os diagramas que descrevem a estrutura e o comportamento do sistema, elaborados com base na notação da UML \cite{OMG2017}. Como a solução é composta por fluxos de automação e não por um programa orientado a objetos, foram selecionados os diagramas que melhor representam seus elementos: o diagrama de fluxo do \textit{pipeline}, como visão estrutural complementar à arquitetura da Figura \ref{fig:arquitetura}, e os diagramas de casos de uso, de sequência, de atividades e de estados, como visões comportamentais.
+Definidos os requisitos e os dados, esta seção apresenta os diagramas que descrevem a estrutura e o comportamento do sistema, elaborados com base na notação da UML \cite{OMG2017}. Como a solução é composta por fluxos de automação e não por um programa orientado a objetos, foram selecionados os diagramas que melhor representam seus elementos: o diagrama de fluxo do \textit{pipeline}, como visão estrutural complementar à visão de componentes da Figura \ref{fig:arquitetura}, e os diagramas de casos de uso, de sequência, de atividades e de estados, como visões comportamentais.
 
 \subsection{Diagramas Estruturais}
 
@@ -294,7 +294,7 @@ A contagem de referências também é feita por expressão regular. No PDF do SI
 
 \subsection{Construção do \textit{prompt} e saída estruturada}
 
-Com as seções recortadas e as referências contadas, o sistema reúne essas informações na requisição enviada ao modelo. Para cada plano é montado um único \textit{prompt}, reproduzido no Apêndice \ref{ap:prompt}, com quatro partes: (i) a persona de avaliador de planos de ensino e a instrução de avaliar apenas com base no texto fornecido, sem inventar informações; (ii) a definição dos três status e a restrição de nunca usar AUSENTE quando houver conteúdo relacionado; (iii) a regra de cada critério, correspondente à Tabela \ref{tab:criterios}; e (iv) o texto de cada seção, truncado em 1.500 caracteres, ou 2.500 para conteúdo programático e cronograma, acompanhado da contagem de referências já verificada. Avaliar o plano seção por seção, em vez de entregar o documento inteiro, reduz o ruído dos cabeçalhos e rodapés e coloca cada trecho junto do rótulo a que pertence, mitigando a perda de informação em contextos longos \cite{Liu2024}.
+Com as seções recortadas e as referências contadas, o sistema reúne essas informações na requisição enviada ao modelo. Para cada plano é montado um único \textit{prompt}, reproduzido no Apêndice \ref{ap:prompt}, com quatro partes: (i) a persona de avaliador de planos de ensino e a instrução de avaliar apenas com base no texto fornecido, sem inventar informações; (ii) a definição dos três status e a restrição de nunca usar AUSENTE quando houver conteúdo relacionado; (iii) a regra de cada critério, correspondente ao Quadro \ref{tab:criterios}; e (iv) o texto de cada seção, truncado em 1.500 caracteres, ou 2.500 para conteúdo programático e cronograma, acompanhado da contagem de referências já verificada. Avaliar o plano seção por seção, em vez de entregar o documento inteiro, reduz o ruído dos cabeçalhos e rodapés e coloca cada trecho junto do rótulo a que pertence, mitigando a perda de informação em contextos longos \cite{Liu2024}.
 
 O mesmo nó gera o esquema JSON enviado no parâmetro \texttt{format} da requisição ao Ollama. O esquema exige um objeto com os doze critérios, cada um com os campos \texttt{status}, restrito à enumeração OK, INCOMPLETO e AUSENTE, e \texttt{obs}, além de \texttt{status\_geral} e \texttt{obs\_geral}. Como discutido na Seção \ref{sec:tecnicas}, o esquema faz com que a validade estrutural da resposta seja garantida pela decodificação \cite{Willard2023, OllamaStructured}. O nó também gera um \textit{payload} equivalente para a API do Google Gemini, o que permite trocar o modelo local por um serviço externo alterando apenas a URL e o corpo da requisição (RF13).
 
@@ -302,7 +302,7 @@ O mesmo nó gera o esquema JSON enviado no parâmetro \texttt{format} da requisi
 
 Montados o \textit{prompt} e o esquema, resta enviá-los ao modelo e tratar a resposta. A requisição ao Ollama é feita por um nó HTTP com limite de 180 segundos, até três tentativas com intervalo de 5 segundos e envio de uma requisição por vez. O envio sequencial foi adotado porque requisições simultâneas faziam o servidor de inferência enfileirar e interromper respostas, produzindo JSON truncado.
 
-A interpretação, cujo comportamento foi apresentado na Figura \ref{fig:atividade}, extrai o objeto JSON da resposta, verifica a presença do status geral e aplica as regras determinísticas. Quando a requisição falha, o motivo informado pelo nó HTTP, como o estouro do tempo limite, é registrado na observação geral, o que facilitou o diagnóstico dos problemas durante as iterações. Por fim, o nó monta o registro de 29 campos da Tabela \ref{tab:colunas}, gravado como arquivo JSON na pasta de resultados pelo nó de escrita de arquivos.
+A interpretação, cujo comportamento foi apresentado na Figura \ref{fig:atividade}, extrai o objeto JSON da resposta, verifica a presença do status geral e aplica as regras determinísticas. Quando a requisição falha, o motivo informado pelo nó HTTP, como o estouro do tempo limite, é registrado na observação geral, o que facilitou o diagnóstico dos problemas durante as iterações. Por fim, o nó monta o registro de 29 campos do Quadro \ref{tab:colunas}, gravado como arquivo JSON na pasta de resultados pelo nó de escrita de arquivos.
 
 \subsection{\textit{Dashboard}}
 

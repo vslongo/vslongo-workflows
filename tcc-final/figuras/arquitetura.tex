@@ -1,16 +1,16 @@
 \begin{tikzpicture}[every node/.style={font=\footnotesize}]
   % Linha 1: entrada, validação e modelo
   \node[ext, text width=2.4cm] (drive) at (0,2) {Pasta \texttt{planos}\\\scriptsize PDFs dos planos};
-  \node[caixa, text width=3.9cm] (wfval) at (5.4,2) {\textbf{Workflow de validação}\\\scriptsize busca, extração, segmentação, \textit{prompt}, interpretação e registro};
-  \node[ia, text width=2.7cm] (llm) at (11.0,2) {\textbf{Ollama}\\\scriptsize Qwen2.5 7B (Q4\_K\_M)\\\texttt{/api/generate}};
-  \node[caixa, text width=2.7cm, font=\scriptsize] (gpu) at (11.0,0.25) {GPU NVIDIA (6 GB)};
+  \node[caixa, text width=3.6cm] (wfval) at (5.2,2) {\textbf{Fluxo de validação}\\\scriptsize leitura, extração,\\segmentação, \textit{prompt},\\interpretação e gravação};
+  \node[ia, text width=2.7cm] (llm) at (11.2,2) {\textbf{Ollama}\\\scriptsize Qwen2.5 7B (Q4\_K\_M)\\\texttt{/api/generate}};
+  \node[caixa, text width=2.7cm, font=\scriptsize] (gpu) at (11.2,0.25) {GPU NVIDIA\\(6 GB de VRAM)};
 
   % Linha 2: resultados e dashboard
   \node[ext, text width=2.4cm] (sheets) at (0,-1.4) {Pasta \texttt{resultados}\\\scriptsize um JSON por plano};
-  \node[caixa, text width=3.9cm] (wfdash) at (5.4,-1.4) {\textbf{Workflow do \textit{dashboard}}\\\scriptsize leitura dos resultados, HTML e CSV};
+  \node[caixa, text width=3.6cm] (wfdash) at (5.2,-1.4) {\textbf{Fluxo do \textit{dashboard}}\\\scriptsize leitura dos resultados,\\HTML e CSV};
 
   % Linha 3: usuário
-  \node[caixa, text width=3.9cm] (user) at (5.4,-4.2) {Coordenação, NDE ou docente\\\scriptsize navegador \textit{web}};
+  \node[caixa, text width=3.6cm] (user) at (5.2,-4.4) {Coordenação, NDE ou docente\\\scriptsize navegador \textit{web}};
 
   % Agrupamentos
   \begin{scope}[on background layer]
@@ -22,12 +22,12 @@
   \node[font=\scriptsize\bfseries, anchor=south] at (oll.north) {Contêiner Ollama};
   \node[font=\scriptsize\bfseries, anchor=south west] at ([yshift=1mm]docker.north west) {Docker Compose -- rede interna \texttt{tc-network}};
 
-  % Fluxos
+  % Fluxos de dados
   \draw[seta] (drive) -- node[rotulo, above]{1. lê PDFs} (wfval);
-  \draw[seta] ([yshift=2.5mm]wfval.east) -- node[rotulo, above]{2. \textit{prompt} + esquema} ([yshift=2.5mm]llm.west);
-  \draw[seta] ([yshift=-2.5mm]llm.west) -- node[rotulo, below]{3. JSON} ([yshift=-2.5mm]wfval.east);
+  \draw[seta] ([yshift=2.5mm]wfval.east) -- node[rotulo, above]{2. \textit{prompt} +\\esquema JSON} ([yshift=2.5mm]llm.west);
+  \draw[seta] ([yshift=-2.5mm]llm.west) -- node[rotulo, below]{3. resposta\\em JSON} ([yshift=-2.5mm]wfval.east);
   \draw[thick, dotted] (llm) -- (gpu);
-  \draw[seta] (wfval.south west) -- node[rotulo, above, sloped]{4. um arquivo por plano} (sheets.north east);
-  \draw[seta] (sheets) -- node[rotulo, above]{5. leitura} (wfdash);
-  \draw[seta, {Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}] (user) -- node[rotulo, right]{6. \texttt{GET /webhook/dashboard}} (wfdash);
+  \draw[seta] (wfval.south west) -- node[rotulo, anchor=south east, align=right, pos=0.5]{4. grava um\\JSON por plano} (sheets.north east);
+  \draw[seta] (sheets) -- node[rotulo, above]{5. lê} (wfdash);
+  \draw[seta, {Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}] (user) -- node[rotulo, right, pos=0.3]{6. \texttt{GET /webhook/dashboard}} (wfdash);
 \end{tikzpicture}
