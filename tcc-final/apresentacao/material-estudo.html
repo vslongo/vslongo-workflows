@@ -1,0 +1,1001 @@
+<title>Guia da Defesa do TCC</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: índice fixo à esquerda (desktop) + coluna de leitura de ~72ch; no celular o índice vira um bloco no topo */
+:root {
+  --bg: #f6f8f6;
+  --surface: #ffffff;
+  --fg: #18221c;
+  --muted: #5a6a60;
+  --line: #d9e2dc;
+  --accent: #1d7a45;        /* verde IF */
+  --accent-soft: #e3f1e8;
+  --code-bg: #f0f4f1;
+  --ok: #1f8a4c; --ok-bg: #dcf3e4;
+  --inc: #9a6a00; --inc-bg: #fbefcf;
+  --aus: #b42318; --aus-bg: #fbe1de;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111713; --surface: #172019; --fg: #e3ebe5; --muted: #9aaba0; --line: #2a362e;
+    --accent: #5cc98a; --accent-soft: #1b3324; --code-bg: #0c120e;
+    --ok: #6fd99b; --ok-bg: #173826; --inc: #f0c457; --inc-bg: #3a2f10; --aus: #ff8a7e; --aus-bg: #3d1a17;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111713; --surface: #172019; --fg: #e3ebe5; --muted: #9aaba0; --line: #2a362e;
+  --accent: #5cc98a; --accent-soft: #1b3324; --code-bg: #0c120e;
+  --ok: #6fd99b; --ok-bg: #173826; --inc: #f0c457; --inc-bg: #3a2f10; --aus: #ff8a7e; --aus-bg: #3d1a17;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; max-width: 1180px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 80px; }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 14px; }
+nav.toc .lbl { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav.toc a { display: flex; gap: 8px; align-items: baseline; color: var(--fg); text-decoration: none; padding: 5px 8px; border-radius: 6px; }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--accent-soft); outline: none; }
+nav.toc a .n { color: var(--muted); font-family: var(--font-mono); font-size: 12px; min-width: 18px; }
+nav.toc a.done .t::after { content: " ✓"; color: var(--ok); font-weight: 700; }
+nav.toc .prog { margin-top: 14px; font-size: 13px; color: var(--muted); }
+nav.toc .bar { height: 6px; background: var(--line); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+nav.toc .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+main { min-width: 0; max-width: 76ch; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(32px, 5vw, 46px); font-weight: 800; letter-spacing: -.01em; }
+h2 { font-size: 30px; font-weight: 800; }
+h3 { font-size: 21px; font-weight: 600; margin-top: 32px; }
+section { padding-top: 56px; display: grid; gap: 14px; }
+section > * { margin: 0; }
+.eyebrow { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.lede { font-size: 19px; color: var(--muted); }
+.sechead { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--fg); padding-bottom: 10px; }
+.sechead label { font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.sechead input { accent-color: var(--accent); width: 16px; height: 16px; }
+p, li { max-width: 72ch; }
+a { color: var(--accent); }
+code { font-family: var(--font-mono); font-size: .86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { font-family: var(--font-mono); font-size: 13.5px; line-height: 1.55; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 0; }
+pre code { background: none; padding: 0; font-size: inherit; }
+pre .c { color: var(--muted); font-style: italic; }
+pre .k { color: var(--accent); font-weight: 600; }
+.file { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: -8px; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--code-bg); }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; }
+.chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 10px; white-space: nowrap; }
+.ok { color: var(--ok); background: var(--ok-bg); }
+.inc { color: var(--inc); background: var(--inc-bg); }
+.aus { color: var(--aus); background: var(--aus-bg); }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; }
+.box > * { margin: 0; }
+.box.key { border-color: var(--accent); background: var(--accent-soft); }
+.box .tag { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.stat b { display: block; font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat span { font-size: 13px; color: var(--muted); }
+.concept { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 6px; }
+.concept > * { margin: 0; }
+.concept h3 { margin-top: 0; font-size: 19px; }
+.concept .tcc { border-left: 3px solid var(--accent); padding-left: 12px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+details > summary { cursor: pointer; padding: 12px 16px; font-weight: 700; list-style: none; display: flex; gap: 10px; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "+"; font-family: var(--font-mono); color: var(--accent); }
+details[open] > summary::before { content: "–"; }
+details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+details > div { padding: 0 16px 14px 36px; display: grid; gap: 8px; }
+details > div > * { margin: 0; }
+.qlist { display: grid; gap: 8px; }
+.src { font-size: 12px; color: var(--muted); }
+.hint { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 1px 7px; border-radius: 4px; background: var(--inc-bg); color: var(--inc); margin-left: auto; white-space: nowrap; align-self: center; }
+.bars { display: grid; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.bars .row { display: grid; grid-template-columns: 170px minmax(0,1fr) 52px; gap: 10px; align-items: center; font-size: 14px; }
+.bars .track { height: 16px; background: var(--code-bg); border-radius: 3px; overflow: hidden; display: flex; }
+.bars .track i { display: block; height: 100%; }
+.bars .v { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-size: 13px; }
+.bars .cap { font-size: 12px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+.f-ok { background: var(--ok); } .f-inc { background: var(--inc); } .f-aus { background: var(--aus); } .f-acc { background: var(--accent); }
+ol.steps { padding-left: 22px; display: grid; gap: 6px; }
+.mermaid { background: var(--surface); text-align: center; }
+.hero { display: grid; gap: 14px; padding-top: 8px; }
+.hero .meta { font-size: 14px; color: var(--muted); }
+.formula { font-family: var(--font-mono); font-size: 15px; background: var(--code-bg); border-radius: 8px; padding: 12px 16px; overflow-x: auto; white-space: pre; }
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 20px 60px; }
+  nav.toc { position: static; max-height: none; border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--surface); }
+  nav.toc ol { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .bars .row { grid-template-columns: 110px minmax(0,1fr) 44px; font-size: 13px; }
+  section { padding-top: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Índice">
+  <div class="lbl">Ordem de estudo</div>
+  <ol id="toc">
+    <li><a href="#pitch"><span class="n">1</span><span class="t">O TCC em 1 minuto</span></a></li>
+    <li><a href="#numeros"><span class="n">2</span><span class="t">Números para decorar</span></a></li>
+    <li><a href="#roteiro"><span class="n">3</span><span class="t">Mapa dos slides</span></a></li>
+    <li><a href="#conceitos"><span class="n">4</span><span class="t">Conceitos teóricos</span></a></li>
+    <li><a href="#metodologia"><span class="n">5</span><span class="t">Metodologia</span></a></li>
+    <li><a href="#arquitetura"><span class="n">6</span><span class="t">Arquitetura</span></a></li>
+    <li><a href="#codigo"><span class="n">7</span><span class="t">Código, nó a nó</span></a></li>
+    <li><a href="#resultados"><span class="n">8</span><span class="t">Resultados</span></a></li>
+    <li><a href="#conclusao"><span class="n">9</span><span class="t">Conclusão e limitações</span></a></li>
+    <li><a href="#banca"><span class="n">10</span><span class="t">Perguntas da banca</span></a></li>
+    <li><a href="#autoteste"><span class="n">11</span><span class="t">Autoteste</span></a></li>
+  </ol>
+  <div class="prog"><span id="progtxt">0 de 11 seções estudadas</span><div class="bar"><i id="progbar"></i></div></div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">Defesa de TCC · Ciência da Computação · IFC Campus Videira</div>
+  <h1>Sistema de suporte à validação de planos de ensino com modelos de linguagem</h1>
+  <p class="lede">Material de estudo para a defesa: o que dizer em cada slide, por que cada decisão foi tomada, o que cada trecho de código faz e como responder à banca.</p>
+  <p class="meta">Vinícius Slongo · orientação: prof. Fabricio · apresentação de ~20 min em 30 slides · marque cada seção como estudada no cabeçalho dela.</p>
+</header>
+
+<!-- 1 -->
+<section id="pitch">
+  <div class="sechead"><h2>O TCC em 1 minuto</h2><label><input type="checkbox" data-sec="pitch">Estudado</label></div>
+  <p>Se só der para lembrar de uma coisa, lembre desta história em quatro partes:</p>
+  <div class="grid2">
+    <div class="box"><span class="tag">Problema</span><p>Coordenação e NDE conferem à mão se cada plano de ensino tem o que a Organização Didática exige. É repetitivo, cresce com o número de disciplinas e dois avaliadores podem discordar. Regras fixas não bastam, porque o conteúdo das seções é texto livre.</p></div>
+    <div class="box"><span class="tag">Solução</span><p>Um fluxo no <b>n8n</b> lê os PDFs do SIGAA, recorta as seções, pede a um LLM local (<b>Qwen2.5 7B</b> via <b>Ollama</b>) que avalie 12 critérios com <b>saída estruturada</b>, aplica <b>regras determinísticas</b> por cima e mostra tudo num <b>dashboard</b>.</p></div>
+    <div class="box"><span class="tag">Resultado</span><p>Falhas técnicas caíram de 86,2% para 0%. Lote de 29 planos em menos de 9 min. No critério com oráculo: recall 100%, precisão 93,8%, Kappa 0,93. Achado: falta horário de atendimento em mais da metade dos planos.</p></div>
+    <div class="box"><span class="tag">Lição</span><p>A confiabilidade veio da <b>engenharia em torno do modelo</b> (concorrência, esquema JSON, contexto, registro) e não do modelo. Regras para o que é exato, LLM para o que é interpretativo, e as regras também precisam ser testadas.</p></div>
+  </div>
+  <div class="box key">
+    <span class="tag">Problema de pesquisa (decore a frase)</span>
+    <p>De que forma um sistema baseado em modelos de linguagem pode apoiar a verificação da conformidade dos planos de ensino às normas do IFC, indicando de forma confiável os itens que exigem revisão e mantendo a decisão final com o avaliador humano?</p>
+  </div>
+  <h3>Objetivos</h3>
+  <p><b>Geral:</b> desenvolver e avaliar um sistema semiautomático de suporte à validação de planos de ensino com LLM.</p>
+  <ol class="steps">
+    <li>Transformar a Organização Didática em <b>critérios verificáveis</b> (virou a tabela de 12 critérios).</li>
+    <li>Implementar o <b>pipeline</b> com um LLM executado localmente (fluxo de validação no n8n).</li>
+    <li>Disponibilizar um <b>painel web</b> com resultado e justificativa de cada critério (dashboard).</li>
+    <li><b>Avaliar</b> com os 29 planos reais de 2024/1: robustez, desempenho e concordância (depois ampliado para 120 planos).</li>
+  </ol>
+  <p>Na conclusão você diz que <b>os quatro foram atendidos</b>, e cada um tem uma evidência concreta.</p>
+</section>
+
+<!-- 2 -->
+<section id="numeros">
+  <div class="sechead"><h2>Números para decorar</h2><label><input type="checkbox" data-sec="numeros">Estudado</label></div>
+  <p>A banca costuma perguntar números. Estes são os que aparecem nos slides e no texto.</p>
+  <h3>Corpus e ambiente</h3>
+  <div class="stats">
+    <div class="stat"><b>29</b><span>planos de 2024/1 (avaliação detalhada)</span></div>
+    <div class="stat"><b>120</b><span>planos de 4 semestres (126 arquivos, 6 digitalizados ficaram de fora)</span></div>
+    <div class="stat"><b>12</b><span>critérios (9 pelo LLM, 3 por regra)</span></div>
+    <div class="stat"><b>6 GB</b><span>de VRAM (RTX 4050 Laptop)</span></div>
+    <div class="stat"><b>7,6 B</b><span>parâmetros do Qwen2.5, quantização Q4_K_M (~4,7 GB)</span></div>
+    <div class="stat"><b>0,1</b><span>temperatura</span></div>
+    <div class="stat"><b>8.192</b><span>tokens de contexto (padrão do Ollama era 4.096)</span></div>
+    <div class="stat"><b>3 + 5</b><span>mínimo de referências básicas + complementares</span></div>
+  </div>
+  <h3>Robustez e desempenho (execução de 19/10, 29 planos)</h3>
+  <div class="stats">
+    <div class="stat"><b>86,2% → 0%</b><span>planos com ERRO, de maio a outubro</span></div>
+    <div class="stat"><b>11,5 s</b><span>de inferência por plano (1,6 s leitura + 9,9 s geração)</span></div>
+    <div class="stat"><b>27,6</b><span>tokens/s (era 18,1 em 10/09, +52%)</span></div>
+    <div class="stat"><b>8 min 54 s</b><span>o lote todo (limite do RNF03: 30 min)</span></div>
+    <div class="stat"><b>3.248</b><span>tokens de prompt em média; resposta 274</span></div>
+    <div class="stat"><b>92%</b><span>do modelo na GPU (out.) · 86% na execução de nov.</span></div>
+  </div>
+  <h3>Qualidade (2024/1)</h3>
+  <div class="stats">
+    <div class="stat"><b>100%</b><span>recall no horário de atendimento (15 de 15)</span></div>
+    <div class="stat"><b>93,8%</b><span>precisão (15 de 16)</span></div>
+    <div class="stat"><b>0,93</b><span>Kappa de Cohen, concordância quase perfeita</span></div>
+    <div class="stat"><b>11/11</b><span>outros apontamentos conferidos eram reais</span></div>
+    <div class="stat"><b>1</b><span>falso negativo (P05, culpa da regra)</span></div>
+    <div class="stat"><b>11 · 3 · 15</b><span>OK · pendentes · reprovados</span></div>
+  </div>
+  <h3>Ampliação (04/11, 120 planos)</h3>
+  <div class="stats">
+    <div class="stat"><b>36 · 21 · 63</b><span>OK · pendentes · reprovados</span></div>
+    <div class="stat"><b>69/120</b><span>sem horário de atendimento válido (43 só com esse problema)</span></div>
+    <div class="stat"><b>29</b><span>planos com só o link da página de PTD</span></div>
+    <div class="stat"><b>63 → 30</b><span>reprovados, se o NDE aceitar o link</span></div>
+    <div class="stat"><b>99,2%</b><span>das classificações de 2024/1 repetidas (374 de 377)</span></div>
+    <div class="stat"><b>46 s · 55</b><span>por plano em média · planos reprocessados por timeout</span></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="roteiro">
+  <div class="sechead"><h2>Mapa dos slides</h2><label><input type="checkbox" data-sec="roteiro">Estudado</label></div>
+  <p>Ritmo de ~130 palavras por minuto, total ~20 min. A fala completa, em linguagem simples, está em <code>apresentacao/roteiro.md</code>; aqui fica a <b>mensagem-chave</b> de cada slide.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Slide</th><th>Tema</th><th class="num">Tempo</th><th>Mensagem-chave</th></tr></thead>
+    <tbody>
+      <tr><td>1–2</td><td>Capa e roteiro</td><td class="num">0:40</td><td>Agradecer a banca e o orientador; dizer que o foco é como o sistema foi construído e os resultados.</td></tr>
+      <tr><td>4</td><td>Contexto e problema</td><td class="num">1:05</td><td>Conferência manual é repetitiva. Regra simples vê se a seção existe, mas não entende o texto. O modelo entende, mas pode inventar: usar sem confiar cegamente.</td></tr>
+      <tr><td>5</td><td>Problema e objetivos</td><td class="num">0:50</td><td>Como o sistema pode apontar o que revisar, deixando a decisão com a pessoa. Critérios, fluxo, painel, teste com planos reais.</td></tr>
+      <tr><td>7</td><td>Como tornar o LLM confiável</td><td class="num">0:55</td><td>Formato da resposta fixo; o que é exato fica com o código; medir; modelo local; a pessoa decide.</td></tr>
+      <tr><td>8</td><td>Trabalhos relacionados</td><td class="num">0:30</td><td>Pouca IA na parte administrativa; ninguém construiu e testou um verificador de planos.</td></tr>
+      <tr><td>10</td><td>Classificação e corpus</td><td class="num">0:50</td><td>Estudo de caso aplicado. 29 planos de 2024/1 em detalhe e 120 planos de quatro semestres no fim. Anônimos.</td></tr>
+      <tr><td>11</td><td>Os 12 critérios</td><td class="num">0:50</td><td>Maioria pelo modelo; objetivos e referências pelo código. OK / INCOMPLETO / AUSENTE; plano OK / PENDENTE / REPROVADO.</td></tr>
+      <tr><td>13</td><td>Processo de desenvolvimento</td><td class="num">1:40</td><td>Seis versões, uma por mês, sempre o mesmo ciclo: rodar, olhar falhas, achar a causa, corrigir e versionar. Maio 86% de erro → um plano por vez → regras no código → otimização (46 → 9 min) → pastas locais e 120 planos.</td></tr>
+      <tr><td>14</td><td>Arquitetura</td><td class="num">1:00</td><td>Dois contêineres (n8n + Ollama), dois fluxos. Google Drive/Sheets trocados por pastas locais a pedido do orientador.</td></tr>
+      <tr><td>15</td><td>Fluxo no n8n</td><td class="num">1:45</td><td>5h ou manual → lê PDFs → separa por seções (e conta referências) → pergunta seção por seção → blocos de 10, até 3 tentativas → regras do código → grava; falha vira ERRO sem parar os outros.</td></tr>
+      <tr><td>16</td><td>Dashboard</td><td class="num">1:00</td><td>Totais, cartão por plano, 12 critérios com explicação, cor + texto, abrir PDF, baixar planilha. Exemplo do P05.</td></tr>
+      <tr><td>18</td><td>Robustez</td><td class="num">1:00</td><td>86% → 0%. Um plano por vez; formato fixo; prompt cortado sem aviso (registrar tudo é essencial).</td></tr>
+      <tr><td>19</td><td>Desempenho</td><td class="num">0:55</td><td>120 planos: 46 s por plano (11,5 s com a GPU livre). Fluxo não espera a resposta → 55 reprocessados → melhoria futura.</td></tr>
+      <tr><td>20</td><td>Validação dos 120</td><td class="num">1:15</td><td>36 OK / 21 pendentes / 63 reprovados. Horário de atendimento falha em 69 de 120; em 43 é o único problema.</td></tr>
+      <tr><td>21</td><td>Concordância</td><td class="num">1:05</td><td>Oráculo = ver se o campo de horário está vazio. 2024/1: achou os 15 vazios, Kappa 0,93; o P19 estava certo. Nos 120, nenhum vazio escapou.</td></tr>
+      <tr><td>22</td><td>Análise de erros</td><td class="num">0:55</td><td>Todo apontamento era problema real. Pontos fracos: INCOMPLETO × AUSENTE (P20/P21), "Não Cadastrado!" aceito pela regra, comentário geral contraditório.</td></tr>
+      <tr><td>23</td><td>Por semestre</td><td class="num">1:20</td><td>Reprovados 41% a 66%. Desde 2024/2, link do PTD no lugar do horário: pela regra o sistema acertou os 120; aceitar o link é do NDE (63 → 30). 99,2% igual ao rodar de novo.</td></tr>
+      <tr><td>25</td><td>Considerações finais</td><td class="num">1:05</td><td>Funciona como triagem. Confiabilidade veio do processo e da engenharia em volta do modelo. Limitações.</td></tr>
+      <tr><td>26</td><td>Trabalhos futuros</td><td class="num">0:35</td><td>Avaliação com o NDE; regra para vazio e "Não Cadastrado!"; fluxo esperar cada resposta; integrar ao SIGAA.</td></tr>
+      <tr><td>27–30</td><td>Referências e encerramento</td><td class="num">0:10</td><td>Não ler as referências. Agradecer e abrir para perguntas.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box"><span class="tag">Se o tempo apertar</span><p>Corte nesta ordem: slide 8 (só a lacuna), slide 22 (só "acerta se há problema, confunde INCOMPLETO e AUSENTE"), slide 19 (só os 46 s e a causa).</p></div>
+</section>
+
+<!-- 4 -->
+<section id="conceitos">
+  <div class="sechead"><h2>Conceitos teóricos</h2><label><input type="checkbox" data-sec="conceitos">Estudado</label></div>
+  <p>Cada conceito tem a explicação simples, onde ele aparece no seu TCC e, quando faz sentido, a resposta curta para a banca.</p>
+
+  <div class="concept">
+    <h3>Modelo de linguagem e LLM</h3>
+    <p>Um modelo de linguagem estima a probabilidade do próximo pedaço de texto (<b>token</b>) dado o texto anterior. Um LLM é um desses com bilhões de parâmetros. Com escala, eles passaram a fazer tarefas novas só a partir de instruções no prompt, sem treinar de novo: é o <b>aprendizado em contexto</b> (Brown et al., 2020).</p>
+    <p class="tcc">No TCC: por isso dá para usar o mesmo modelo para julgar ementa, metodologia e coerência escrevendo as regras no prompt, sem fine-tuning.</p>
+  </div>
+  <div class="concept">
+    <h3>Transformer, atenção e KV cache</h3>
+    <p>O Transformer (Vaswani et al., 2017) usa <b>atenção</b>: para cada token, calcula o quanto cada outro token importa. Fórmula: <code>softmax(QKᵀ/√dₖ)·V</code>. Modelos como o Qwen usam só o decodificador e geram um token por vez. Para não recalcular tudo a cada token, as chaves e valores já calculados ficam num <b>KV cache</b>, que cresce com o tamanho do contexto.</p>
+    <p class="tcc">No TCC: é por isso que o contexto custa memória. Contexto de 12.288 não cabia bem na GPU de 6 GB; 8.192 coube, e o KV cache em 8 bits economizou mais memória.</p>
+  </div>
+  <div class="concept">
+    <h3>Alucinação e outras limitações</h3>
+    <p><b>Alucinação</b> é gerar conteúdo sem sentido ou infiel à fonte (Ji et al., 2023). LLMs também perdem informação no meio de contextos longos (<i>lost in the middle</i>, Liu et al., 2024) e erram operações exatas, como contar.</p>
+    <p class="tcc">No TCC: três decisões vêm daqui. Prompt <b>por seção</b> (entrada curta e rotulada), contagem de referências <b>por código</b>, e "avalie APENAS com base no texto, não invente".</p>
+  </div>
+  <div class="concept">
+    <h3>Engenharia de prompt e contextualização normativa</h3>
+    <p>Estruturar as instruções para obter o formato e a qualidade desejados. Padrões usados (White et al., 2023): <b>persona</b> ("você é um avaliador de planos de ensino"), <b>modelo de saída</b> e <b>restrições explícitas</b>.</p>
+    <p class="tcc">No TCC: as 12 regras vão escritas dentro do prompt, junto do texto de cada seção. O modelo julga pelas regras da instituição, e não pelo conhecimento genérico dele.</p>
+  </div>
+  <div class="concept">
+    <h3>RAG (e por que não foi usado)</h3>
+    <p>Geração aumentada por recuperação (Lewis et al., 2020): antes de responder, o sistema busca numa base vetorial os trechos relevantes e os entrega ao modelo. Vale quando o conhecimento é grande demais para caber no prompt.</p>
+    <p class="tcc">No TCC: as 12 regras ocupam poucas centenas de tokens. Colocá-las direto no prompt tem o mesmo efeito, com menos peças e sem o risco da busca não trazer uma regra. RAG fica para quando for preciso consultar o PPC inteiro (trabalho futuro).</p>
+  </div>
+  <div class="concept">
+    <h3>Saída estruturada (geração guiada)</h3>
+    <p>Pedir "responda em JSON" não garante JSON. Na <b>geração guiada</b> (Willard e Louf, 2023), a cada passo da decodificação só são permitidos os tokens que mantêm a saída válida segundo uma gramática. O Ollama faz isso a partir de um JSON Schema no parâmetro <code>format</code>.</p>
+    <p class="tcc">No TCC: o esquema obriga os 12 campos e restringe <code>status</code> ao enum OK / INCOMPLETO / AUSENTE. Isso eliminou os erros de JSON malformado. A estrutura é garantida; o conteúdo do julgamento continua sendo do modelo.</p>
+  </div>
+  <div class="concept">
+    <h3>LLM como avaliador</h3>
+    <p>Zheng et al. (2023): LLMs fortes como juízes concordam com humanos quase tanto quanto humanos entre si, mas têm vieses (preferem respostas longas, por exemplo). Gilardi et al. (2023): LLM superou anotadores de crowdsourcing. Chang et al. (2024): é preciso validar contra referência humana.</p>
+    <p class="tcc">No TCC: justifica usar o LLM para julgar, e também justifica medir (oráculo, conferência manual e o protocolo de anotação com o NDE).</p>
+  </div>
+  <div class="concept">
+    <h3>Execução local, quantização e otimizações</h3>
+    <p>7 B parâmetros em 16 bits ocupam ~14 GB, mais do que uma GPU pessoal tem. <b>Quantização</b> guarda os pesos com menos bits com pouca perda (Dettmers et al., 2022). O <b>Q4_K_M</b> (formato GGUF do llama.cpp) usa ~4 bits na maior parte dos pesos: o Qwen2.5 7B fica com ~4,7 GB. <b>FlashAttention</b> (Dao et al., 2022) reorganiza o cálculo da atenção para acessar menos a memória, sem mudar o resultado. <b>KV cache em 8 bits</b> (<code>q8_0</code>) reduz a memória do contexto.</p>
+    <p class="tcc">No TCC: tudo roda num notebook com GPU de 6 GB, sem custo por requisição e sem o documento sair da instituição (LGPD). Por que Qwen2.5: pesos abertos (Apache 2.0), suporte a português e ênfase declarada em saída JSON.</p>
+  </div>
+  <div class="concept">
+    <h3>n8n, Docker e MLOps</h3>
+    <p><b>n8n</b>: automação visual, fluxo = nós ligados, cada nó recebe e entrega uma lista de itens. Tem gatilhos agendados, HTTP, nós de código JavaScript, leitura de arquivos e webhooks, e guarda o histórico de execuções. <b>Docker</b>: empacota a aplicação em contêineres que se comportam igual em qualquer máquina; o <b>Docker Compose</b> descreve vários contêineres, rede, volumes e GPU num arquivo. <b>MLOps</b> (Kreuzberger et al., 2023): versionar configuração, monitorar saídas e garantir reprodutibilidade.</p>
+    <p class="tcc">No TCC: o histórico de execuções do n8n e a planilha acumulada foram o que permitiu reconstruir a evolução de 86% para 0% e diagnosticar o contexto cortado.</p>
+  </div>
+  <div class="concept">
+    <h3>Extração de PDF</h3>
+    <p>O PDF não guarda a estrutura lógica do texto. O PDF.js (usado pelo n8n) reconstrói o texto a partir dos objetos gráficos: mantém as quebras de linha da diagramação, mistura cabeçalho e rodapé de cada página com o conteúdo e não separa colunas de tabela.</p>
+    <p class="tcc">No TCC: é o motivo da segmentação por regex ancorada no início da linha e de as referências serem contadas pelo "Tipo de Material" no começo de cada linha da tabela.</p>
+  </div>
+  <div class="concept">
+    <h3>IA centrada no ser humano</h3>
+    <p>Shneiderman (2022): muita automação <i>e</i> muito controle humano ao mesmo tempo. Amershi et al. (2019): mostrar o que o sistema faz, explicar cada decisão, facilitar a correção. Departamento de Educação dos EUA (2023): <i>humans in the loop</i> na educação.</p>
+    <p class="tcc">No TCC: o sistema não aprova nem reprova de verdade (RN07); cada apontamento tem justificativa; o dashboard abre o PDF para o avaliador conferir.</p>
+  </div>
+  <div class="concept">
+    <h3>Métricas de classificação</h3>
+    <p>Classe positiva = <b>não conformidade</b> (o sistema "acerta" quando aponta um problema real).</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Métrica</th><th>Fórmula</th><th>Pergunta que responde</th></tr></thead>
+      <tbody>
+        <tr><td>Precisão</td><td><code>VP / (VP+FP)</code></td><td>Dos que o sistema apontou, quantos eram problema mesmo?</td></tr>
+        <tr><td>Recall</td><td><code>VP / (VP+FN)</code></td><td>Dos problemas que existem, quantos o sistema achou?</td></tr>
+        <tr><td>F1</td><td><code>2·P·R / (P+R)</code></td><td>Média harmônica das duas.</td></tr>
+        <tr><td>Acurácia</td><td><code>(VP+VN) / total</code></td><td>Quantos acertos no geral? Engana quando uma classe é rara.</td></tr>
+        <tr><td>Kappa de Cohen</td><td><code>(pₒ − pₑ) / (1 − pₑ)</code></td><td>Quanto a concordância supera o acaso?</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tcc">Em triagem, <b>recall importa mais</b>: um falso negativo deixa passar um plano irregular; um falso positivo só gera uma revisão humana a mais. Escala de Landis e Koch para Kappa: 0,81–1,00 é "quase perfeita".</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="metodologia">
+  <div class="sechead"><h2>Metodologia</h2><label><input type="checkbox" data-sec="metodologia">Estudado</label></div>
+  <h3>Classificação da pesquisa</h3>
+  <div class="tbl"><table>
+    <tbody>
+      <tr><td><b>Natureza</b></td><td>Aplicada: resolve um problema concreto (Gil, 2017).</td></tr>
+      <tr><td><b>Objetivos</b></td><td>Exploratória (tecnologia pouco aplicada a esse problema) e descritiva (caracteriza o sistema em documentos reais).</td></tr>
+      <tr><td><b>Abordagem</b></td><td>Predominantemente quantitativa (métricas), com análise qualitativa dos erros.</td></tr>
+      <tr><td><b>Procedimento</b></td><td>Estudo de caso (Yin, 2015): a validação dos planos de Ciência da Computação do IFC Videira.</td></tr>
+      <tr><td><b>Unidade de análise</b></td><td>O par (plano de ensino, critério).</td></tr>
+      <tr><td><b>Processo de software</b></td><td>Iterativo e incremental (Sommerville, Pressman), valores do Manifesto Ágil, maio a novembro de 2026.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Cinco etapas: levantamento de critérios → projeto e implementação → execuções sobre o corpus → avaliação → redação. Cada iteração seguiu o ciclo: executar no corpus completo → inspecionar resultados e falhas → achar a causa raiz do problema mais grave → corrigir e documentar.</p>
+
+  <h3>Corpus</h3>
+  <p>29 planos de 2024/1, PDF do SIGAA com texto pesquisável (sem OCR), 3 a 5 páginas (média 3,4), 4.520 a 11.436 caracteres (média 7.048). Disciplinas de formação básica, tecnológica e complementar. Dois planos são turmas do mesmo componente (P20 e P21), o que permitiu testar a consistência. No fim, 120 planos de 2024/1 a 2025/2 (códigos S1-P01 a S4-P28).</p>
+
+  <h3>Os 12 critérios</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Critério</th><th>Regra para OK</th><th>Quem avalia</th></tr></thead>
+    <tbody>
+      <tr><td>Identificação</td><td>Nome da instituição, do componente e do docente</td><td>LLM</td></tr>
+      <tr><td>Ementa</td><td>Temas em texto corrido, ao menos 15 palavras</td><td>LLM</td></tr>
+      <tr><td>Objetivo geral</td><td>Texto preenchido</td><td><b>Regra</b></td></tr>
+      <tr><td>Objetivos específicos</td><td>Texto preenchido</td><td><b>Regra</b></td></tr>
+      <tr><td>Conteúdo programático</td><td>Lista tópicos ou unidades</td><td>LLM</td></tr>
+      <tr><td>Metodologia</td><td>Diz <i>como</i> as aulas serão conduzidas</td><td>LLM</td></tr>
+      <tr><td>Procedimentos de avaliação</td><td>Descreve os instrumentos (sem exigir interdisciplinaridade)</td><td>LLM</td></tr>
+      <tr><td>Cronograma</td><td>Distribuição temporal (datas ou semanas)</td><td>LLM</td></tr>
+      <tr><td>Avaliações</td><td>Avaliações previstas (instrumentos, datas ou pesos)</td><td>LLM</td></tr>
+      <tr><td>Horário de atendimento</td><td>Dia(s) e/ou horário(s)</td><td>LLM</td></tr>
+      <tr><td>Referências</td><td>≥ 3 básicas e ≥ 5 complementares</td><td><b>Regra</b></td></tr>
+      <tr><td>Coerência</td><td>Objetivos, metodologia e avaliação compatíveis</td><td>LLM</td></tr>
+    </tbody>
+  </table></div>
+  <p>Dois ajustes com o orientador: "adequação à ementa" foi absorvida pela coerência; a exigência de interdisciplinaridade foi removida porque fazia o modelo reprovar planos bons.</p>
+  <div class="grid2">
+    <div class="box"><span class="tag">Status por critério</span>
+      <p><span class="chip ok">OK</span> atende à regra</p>
+      <p><span class="chip inc">INCOMPLETO</span> tem conteúdo relacionado, mas não atende</p>
+      <p><span class="chip aus">AUSENTE</span> vazio ou sem relação com o critério</p></div>
+    <div class="box"><span class="tag">Status do plano</span>
+      <p><span class="chip ok">OK</span> todos os critérios OK</p>
+      <p><span class="chip inc">PENDENTE</span> algum INCOMPLETO e nenhum AUSENTE</p>
+      <p><span class="chip aus">REPROVADO</span> algum AUSENTE</p>
+      <p><span class="chip aus">ERRO</span> falha técnica</p></div>
+  </div>
+
+  <h3>Ambiente</h3>
+  <p>Intel Core Ultra 7 155H, 32 GB de RAM, RTX 4050 Laptop 6 GB, Windows 11 + Docker Desktop, n8n 2.21.7, Ollama 0.24.0, Qwen2.5 7B Instruct Q4_K_M, temperatura 0,1, contexto 8.192, máx. 1.500 tokens gerados, FlashAttention e KV cache <code>q8_0</code>.</p>
+
+  <h3>Protocolo de avaliação: 4 dimensões</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Dimensão</th><th>O que mede</th><th>Fonte</th></tr></thead>
+    <tbody>
+      <tr><td>Robustez técnica</td><td>% de planos com ERRO por execução e o motivo</td><td>Planilha acumulada (348 registros)</td></tr>
+      <tr><td>Desempenho</td><td>Tempo por plano, tokens/s, tempo do lote</td><td>Metadados do Ollama no histórico do n8n</td></tr>
+      <tr><td>Concordância</td><td>Precisão, recall, F1, Kappa no horário de atendimento</td><td>Oráculo estrutural: texto entre "Horário de Atendimento" e "Programa"</td></tr>
+      <tr><td>Análise de erros</td><td>Cada apontamento ≠ OK, certo ou errado e por quê</td><td>Conferência manual no texto do PDF</td></tr>
+    </tbody>
+  </table></div>
+  <p>Protocolo previsto, e não executado no prazo: membros do NDE classificam cada critério sem ver a saída do sistema, os pareceres são consolidados por consenso e as métricas são calculadas por critério. Planilha e script estão prontos (Apêndice).</p>
+
+  <h3>Ética</h3>
+  <p>Planos anonimizados (P01–P29, ordem alfabética do arquivo), nenhuma tabela liga resultado a docente ou disciplina, processamento local sem enviar documentos a provedores de IA (princípios de finalidade e necessidade da LGPD), resultados indicativos e não usados para nenhuma decisão.</p>
+
+  <h3>Engenharia de software do TCC</h3>
+  <div class="tbl"><table>
+    <tbody>
+      <tr><td><b>14 RF</b></td><td>Ler PDFs da pasta, extrair, segmentar, contar referências, avaliar 12 critérios, status geral, ERRO com motivo, gravar arquivo por plano, agendar, dashboard com indicadores, detalhe por critério, abrir PDF, trocar o modelo (RF13), exportar CSV.</td></tr>
+      <tr><td><b>12 RNF</b></td><td>Pela ISO/IEC 25010: segurança (local, só as pastas), desempenho (30 planos em &lt; 30 min, GPU de 6 GB), confiabilidade (falha não para o lote, 3 retentativas, gravar por bloco), adequação (esquema JSON), usabilidade (cor + texto), portabilidade (Docker, GPU opcional), manutenibilidade (configuração num ponto, Git).</td></tr>
+      <tr><td><b>Atores</b></td><td>Coordenação/NDE, docente, administrador técnico e o agendador (ator temporal).</td></tr>
+      <tr><td><b>8 RN</b></td><td>RN01 um status por critério, sem AUSENTE se há conteúdo · RN02 regra do status geral · RN03 referências contadas pelo sistema · RN04 objetivos preenchidos = OK · RN05 sem exigir interdisciplinaridade · RN06 só o texto do plano · RN07 decisão é humana · RN08 ERRO com motivo e reavaliação.</td></tr>
+      <tr><td><b>10 HU</b></td><td>"Como &lt;papel&gt;, quero &lt;funcionalidade&gt;, para &lt;benefício&gt;" (Cohn, 2004), com critérios de aceitação ligados aos RF.</td></tr>
+      <tr><td><b>Diagramas</b></td><td>Fluxo do pipeline (estrutural); casos de uso, sequência, atividades (interpretação da resposta) e estados (ciclo de vida do plano).</td></tr>
+      <tr><td><b>Dados</b></td><td>Sem SGBD: um JSON por plano, 29 campos (5 gerais + 12 status + 12 observações), desnormalizado, sobrescrito a cada validação.</td></tr>
+      <tr><td><b>Testes</b></td><td>Execução (modo manual do n8n, nó a nó), regressão (reprocessar o corpus a cada iteração) e avaliação final pelo protocolo.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 6 -->
+<section id="arquitetura">
+  <div class="sechead"><h2>Arquitetura</h2><label><input type="checkbox" data-sec="arquitetura">Estudado</label></div>
+  <p>Dois contêineres na mesma rede Docker. Duas pastas do computador montadas no n8n. Nada de nuvem, nada de credencial.</p>
+<pre class="mermaid">
+flowchart LR
+  P[(pasta planos/<br>PDFs, só leitura)] --> V
+  subgraph N8N[contêiner n8n :5678]
+    V[Workflow de validação]
+    D[Workflow do dashboard]
+  end
+  subgraph OLL[contêiner Ollama :11434]
+    M[Qwen2.5 7B na GPU]
+  end
+  V -- prompt + esquema JSON --> M
+  M -- JSON --> V
+  V --> R[(pasta resultados/<br>1 JSON por plano)]
+  R --> D
+  P --> D
+  D -- HTML / PDF / CSV --> U[Navegador]
+</pre>
+  <h3>Fluxo de validação (nós do n8n)</h3>
+<pre class="mermaid">
+flowchart TD
+  A[Schedule Trigger 5h ou execução manual] --> B[Ler PDFs da Pasta]
+  B --> C[Extract PDF Text]
+  C --> E[Separar Texto por Tópicos]
+  E --> F[Preparar Prompt]
+  F --> G{Processar em Blocos de 10}
+  G -- próximo bloco --> H[Validar com IA - HTTP para o Ollama]
+  H --> I[Parsear Validação]
+  I --> J[Salvar Resultado]
+  J --> G
+</pre>
+  <p>O laço de blocos garante que, se algo cair no meio do lote, os blocos anteriores já foram gravados (RNF07).</p>
+  <div class="box"><span class="tag">Por que saiu do Google Drive/Sheets</span><p>Até a penúltima versão a entrada era o Google Drive e a saída o Google Sheets, via OAuth 2.0. Cada implantação exigia projeto no Google Cloud, APIs, tela de consentimento e credenciais. O orientador apontou isso como complexo demais para a adoção. Com pastas locais, implantar é subir os contêineres, importar os fluxos e copiar os PDFs.</p></div>
+  <div class="box"><span class="tag">Três princípios de projeto</span>
+    <p><b>1. Divisão de trabalho:</b> o que é exato fica com o código, o que é interpretativo fica com o LLM.</p>
+    <p><b>2. Verificabilidade:</b> status de um conjunto fechado + observação curta + acesso ao PDF.</p>
+    <p><b>3. Controle humano:</b> o sistema faz triagem; a coordenação e o NDE decidem.</p></div>
+</section>
+
+<!-- 7 -->
+<section id="codigo">
+  <div class="sechead"><h2>Código, nó a nó</h2><label><input type="checkbox" data-sec="codigo">Estudado</label></div>
+  <p>Na ordem em que os dados passam. Os trechos são do repositório (alguns encurtados com <code>…</code>). Para cada um: o que faz, por que é assim e o que dizer se perguntarem.</p>
+
+  <h3>1. Infraestrutura: docker-compose.yml</h3>
+  <p class="file">docker-compose.yml</p>
+<pre><code>services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    ports: ["5678:5678"]
+    environment:
+      - GENERIC_TIMEZONE=America/Sao_Paulo
+      <span class="c"># Code node com retentativas ao Ollama pode passar de 300s por bloco</span>
+      - <span class="k">N8N_RUNNERS_TASK_TIMEOUT=1800</span>
+      <span class="c"># Nós de arquivo só enxergam /data (PDFs de entrada e resultados)</span>
+      - <span class="k">N8N_RESTRICT_FILE_ACCESS_TO=/data</span>
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./planos:/data/planos:<span class="k">ro</span>
+      - ./resultados:/data/resultados
+  ollama:
+    image: ollama/ollama
+    environment:
+      - <span class="k">OLLAMA_KEEP_ALIVE=30m</span>
+      - <span class="k">OLLAMA_FLASH_ATTENTION=1</span>
+      - <span class="k">OLLAMA_KV_CACHE_TYPE=q8_0</span>
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]</code></pre>
+  <ul>
+    <li><code>N8N_RESTRICT_FILE_ACCESS_TO=/data</code> e o volume <code>:ro</code>: o n8n só enxerga as duas pastas, e a de planos é <b>somente leitura</b>. É o RNF02 (segurança).</li>
+    <li><code>N8N_RUNNERS_TASK_TIMEOUT=1800</code>: nós de código podem rodar 30 min, porque um bloco com retentativas passa do limite padrão.</li>
+    <li><code>OLLAMA_KEEP_ALIVE=30m</code>: o modelo fica na memória entre requisições, sem recarregar a cada plano.</li>
+    <li><code>FLASH_ATTENTION</code> + <code>KV_CACHE_TYPE=q8_0</code>: as duas otimizações de memória de outubro (~30% mais rápido medido).</li>
+    <li><code>deploy … gpu</code>: dá ao contêiner acesso à GPU NVIDIA. Sem GPU basta remover o bloco (RNF10).</li>
+    <li>Os dois serviços estão na rede <code>tc-network</code>, por isso o n8n chama o Ollama por <code>http://ollama:11434</code> (o nome do serviço vira endereço).</li>
+  </ul>
+
+  <h3>2. Ler PDFs da Pasta e Extract PDF Text</h3>
+  <p>Nó <i>Read/Write Files from Disk</i> lê todos os <code>*.pdf</code> de <code>/data/planos</code> de uma vez (o próprio padrão já filtra o tipo, RF01). O nó <i>Extract from File</i> usa o PDF.js e devolve <code>item.json.text</code>, com cabeçalhos e rodapés misturados.</p>
+
+  <h3>3. Separar Texto por Tópicos</h3>
+  <p class="file">codigo/separar_topicos.js</p>
+<pre><code><span class="c">// contagem de referencias feita em codigo — o LLM erra ao contar linhas de tabela.</span>
+const TIPOS_MATERIAL = /^[ \t]*(Livro|Peri[oó]dico|Revista|Artigo|Outros|Site|Manual|…)\s+\S/gim;
+function contarRefs(bloco) {
+  return ((bloco || '').match(TIPOS_MATERIAL) || []).length;
+}
+<span class="c">// start = início do cabeçalho, position = início do conteúdo</span>
+function findSection(text, pattern) {
+  const match = new RegExp(pattern, 'im').exec(text);
+  return match ? { <span class="k">start</span>: match.index, <span class="k">position</span>: match.index + match[0].length } : null;
+}
+<span class="c">// Cabeçalhos ancorados no início da linha (template SIGAA)</span>
+const sectionDefs = [
+  { key: 'ementa',      pattern: '<span class="k">^</span>Ementa\\s*:?' },
+  { key: 'metodologia', pattern: '<span class="k">^</span>Metodologia\\s*:' },
+  { key: 'horario_atendimento', pattern: '^Hor[áa]rio\\s+de\\s+Atendimento\\s*:?' },
+  { key: 'programa',    pattern: '^Programa[ \\t]*$' }, <span class="c">// só marca o fim do horário</span>
+  { key: 'avaliacoes',  pattern: '^Avalia[çc][õo]es\\s*:?[ \\t]*$' },
+  …
+];
+
+return $input.all().map(item =&gt; {
+  const text = item.json.text || '';
+  const sectionPositions = sectionDefs
+    .map(s =&gt; { const f = findSection(text, s.pattern); return f ? { key: s.key, ...f } : null; })
+    .filter(Boolean)
+    .sort((a, b) =&gt; a.position - b.position);      <span class="c">// ordem em que aparecem no PDF</span>
+
+  const result = {};
+  result.identificacao = text.substring(0, 500).trim();   <span class="c">// início do documento</span>
+  for (let i = 0; i &lt; sectionPositions.length; i++) {
+    const cur = sectionPositions[i], next = sectionPositions[i + 1];
+    <span class="c">// conteúdo vai do fim do rótulo atual até o INÍCIO do rótulo seguinte</span>
+    const content = text.substring(cur.position, next ? next.<span class="k">start</span> : text.length).trim();
+    if (cur.key === 'objetivos') { <span class="c">/* divide em geral e específicos */</span> }
+    else result[cur.key] = content;
+  }
+  const iBas = text.search(/Refer[êe]ncias\s+B[áa]sicas/i);
+  const iCom = text.search(/Refer[êe]ncias\s+Complementares/i);
+  result.ref_basicas = iBas &gt;= 0 ? contarRefs(text.slice(iBas, iCom &gt; iBas ? iCom : text.length)) : 0;
+  result.ref_complementares = iCom &gt;= 0 ? contarRefs(text.slice(iCom)) : 0;
+  return { json: result };
+});</code></pre>
+  <ul>
+    <li><b>Âncora <code>^</code> + flag <code>m</code>:</b> o rótulo só conta se estiver no começo de uma linha. Sem isso, a frase "As avaliações serão…" no meio dos procedimentos era tomada como a seção Avaliações, cortando uma seção e enchendo a outra de texto errado.</li>
+    <li><b>Tolerância:</b> <code>[áa]</code>, <code>[çc]</code> e a flag <code>i</code> aceitam variações de acento e caixa.</li>
+    <li><b><code>start</code> × <code>position</code>:</b> cada seção termina onde começa o <i>rótulo</i> da próxima, para nenhum rótulo vazar para a seção anterior.</li>
+    <li><b><code>sort</code> por posição:</b> não importa a ordem da lista; vale a ordem do PDF.</li>
+    <li><b><code>programa</code>:</b> não é critério; existe só para marcar onde o horário de atendimento termina. É o mesmo limite que o oráculo usa.</li>
+    <li><b>Referências:</b> no PDF elas são uma tabela "Tipo de Material | Descrição", então cada referência começa numa linha com "Livro", "Periódico", "Site"… Conta-se essas linhas entre "Referências Básicas" e "Referências Complementares", e da segunda até o fim.</li>
+    <li><b><code>$input.all()</code>:</b> processa todos os itens; usar <code>$input.first()</code> processava só um plano (problema real que está no README).</li>
+  </ul>
+
+  <h3>4. Preparar Prompt</h3>
+  <p class="file">codigo/preparar_prompt.js</p>
+<pre><code><span class="c">// Limites maiores para campos que precisam ser lidos por inteiro</span>
+const trunc = (str, max = 1500) =&gt;
+  str ? str.substring(0, max) + (str.length &gt; max ? '...' : '') : '(não preenchido)';
+
+const OLLAMA_MODEL = 'qwen2.5:7b';            <span class="c">// trocar o modelo = mudar esta linha (RNF11)</span>
+
+<span class="c">// Schema imposto ao Ollama via "format": garante os campos e enums exatos</span>
+const campoSchema = {
+  type: 'object',
+  properties: {
+    status: { type: 'string', <span class="k">enum: ['OK', 'INCOMPLETO', 'AUSENTE']</span> },
+    obs: { type: 'string' }
+  },
+  required: ['status', 'obs']
+};
+const formatSchema = {
+  type: 'object',
+  properties: Object.fromEntries(campos.map(c =&gt; [c, campoSchema])),
+  required: [...campos, 'status_geral', 'obs_geral']
+};
+
+const prompt = `Você é um avaliador de planos de ensino …          <span class="c">← (i) persona</span>
+Avalie cada campo APENAS com base no texto fornecido. Não invente.
+Responda SEMPRE em português brasileiro …
+- "AUSENTE": vazio, "(não preenchido)" ou sem relação          <span class="c">← (ii) os 3 status</span>
+IMPORTANTE: se houver texto real e relacionado, NUNCA use AUSENTE
+Regras por campo:                                              <span class="c">← (iii) as 12 regras</span>
+- referencias: NÃO conte nada. Use a CONTAGEM VERIFICADA …
+DADOS DO PLANO DE ENSINO:                                      <span class="c">← (iv) texto por seção</span>
+EMENTA:
+${trunc(sections.ementa)}
+CONTEÚDO PROGRAMÁTICO:
+${trunc(sections.conteudo_programatico, 2500)}
+…
+REFERÊNCIAS (CONTAGEM VERIFICADA — use exatamente estes números):
+${sections.ref_basicas} básica(s) e ${sections.ref_complementares} complementar(es).`;
+
+return { json: {
+  fileName, fileLink,
+  refBasicas: sections.ref_basicas ?? 0,          <span class="c">// guardados para as regras do Parsear</span>
+  temObjGeral: !!(sections.objetivos_geral || '').trim(),
+  ollamaPayload: JSON.stringify({
+    model: OLLAMA_MODEL, prompt, stream: false,
+    <span class="k">format: formatSchema</span>,
+    keep_alive: '30m',
+    <span class="c">// maior prompt medido ~4,4k tokens (+ resposta ~300); 12288 não cabia na GPU de 6 GB</span>
+    options: { <span class="k">num_ctx: 8192</span>, num_predict: 1500, <span class="k">temperature: 0.1</span> }
+  }),
+  geminiPayload: JSON.stringify({ … responseMimeType: 'application/json' })  <span class="c">// RF13</span>
+}};</code></pre>
+  <ul>
+    <li><b>Prompt em 4 partes:</b> persona e "não invente" → definição dos status → regra de cada critério → texto de cada seção com rótulo.</li>
+    <li><b>Truncamento:</b> 1.500 caracteres por seção; 2.500 para conteúdo programático e cronograma; 800 para identificação; 500 para horário. Mantém o prompt dentro do contexto.</li>
+    <li><b>Seção vazia vira <code>(não preenchido)</code>:</b> o prompt diz que isso é AUSENTE.</li>
+    <li><b>Esquema JSON em <code>format</code>:</b> é a saída estruturada. Os 12 campos são obrigatórios e o <code>status</code> só pode ser um dos três valores do enum.</li>
+    <li><b><code>num_ctx: 8192</code>:</b> o padrão de 4.096 cortava o prompt (~5.100 tokens na época) em silêncio. Depois de a segmentação enxugar o prompt (maior medido ~4,4 k), 8.192 basta e cabe na GPU.</li>
+    <li><b><code>stream: false</code></b>: a resposta chega inteira de uma vez. <b><code>num_predict: 1500</code></b>: teto de tokens gerados.</li>
+    <li><b><code>geminiPayload</code>:</b> o mesmo prompt no formato da API do Gemini. Trocar = mudar URL, chave e corpo no nó HTTP (README).</li>
+  </ul>
+
+  <h3>5. Processar em Blocos e Validar com IA (HTTP)</h3>
+  <p class="file">configuração dos nós no workflow JSON</p>
+<pre><code><span class="c">// Processar em Blocos (splitInBatches)</span>
+{ "batchSize": 10 }
+
+<span class="c">// Validar com IA (Ollama) — httpRequest</span>
+{ "method": "POST",
+  "url": "http://ollama:11434/api/generate",
+  "body": "={{ $json.ollamaPayload }}",
+  "options": { "timeout": <span class="k">180000</span>,
+               "batching": { "batch": { "batchSize": <span class="k">1</span>, "batchInterval": <span class="k">1000</span> } } } }
+<span class="c">// + retentativa no nó: até 3 tentativas, 5 s de intervalo</span></code></pre>
+  <ul>
+    <li><b>Blocos de 10:</b> cada bloco é gravado antes do próximo começar (RNF07).</li>
+    <li><b><code>batchSize: 1</code>:</b> um plano por requisição. Antes, todos iam quase juntos e o Ollama enfileirava e cortava as respostas ("Unexpected end of JSON input").</li>
+    <li><b>Timeout 180 s + 3 tentativas:</b> RNF06. Se mesmo assim falhar, o erro segue adiante e vira status ERRO com o motivo, sem parar o lote (RNF05).</li>
+    <li><b>A fragilidade que a execução de novembro revelou:</b> <code>batchInterval: 1000</code> envia um plano <i>por segundo</i>, <b>sem esperar a resposta</b> do anterior. Com 11,5 s por plano o último do bloco ainda termina antes de 180 s. Com 46 s por plano, os últimos da fila estouram o tempo. Foram 55 timeouts, reprocessados com 900 s. Trabalho futuro: esperar cada resposta.</li>
+  </ul>
+
+  <h3>6. Parsear Validação</h3>
+  <p class="file">codigo/parsear_validacao.js</p>
+<pre><code>function extrairJson(rawText) {
+  const m = (rawText || '').match(<span class="k">/\{[\s\S]*\}/</span>);   <span class="c">// do primeiro { ao último }</span>
+  const v = JSON.parse(m ? m[0] : rawText);
+  if (!v.status_geral) throw new Error('JSON sem status_geral');
+  return v;
+}
+
+for (let index = 0; index &lt; items.length; index++) {
+  const prep = <span class="k">$('Preparar Prompt').itemMatching(index)</span>?.json || {};
+  <span class="c">// Erro reportado pelo nó HTTP (timeout, conexão etc.)</span>
+  const errHttp = item.json.error?.message || …;
+  try {
+    <span class="c">// Ollama: response.response · Gemini: candidates[0].content.parts[0].text</span>
+    const rawText = item.json.response || item.json.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    validacao = extrairJson(rawText);
+  } catch (e) { ultimoErro = errHttp || e.message; }
+
+  if (!validacao) validacao = { status_geral: <span class="k">'ERRO'</span>, obs_geral: 'Falha ao processar resposta da IA: ' + ultimoErro };
+
+  if (validacao.status_geral !== 'ERRO') {
+    <span class="c">// RN03: contagem determinística vence a da IA</span>
+    const okRef = nb &gt;= 3 &amp;&amp; nc &gt;= 5;
+    validacao.referencias = { status: okRef ? 'OK' : 'INCOMPLETO', obs: `${nb} básicas … ${nc} complementares` };
+    <span class="c">// RN04: objetivo preenchido = OK, qualquer que seja a redação</span>
+    if (prep.temObjGeral) validacao.objetivos_geral = { status: 'OK', … };
+    if (prep.temObjEspecificos) validacao.objetivos_especificos = { status: 'OK', … };
+    <span class="c">// RN05: interdisciplinaridade não reprova (rede de segurança)</span>
+    if (… /interdisciplinar/i.test(obs)) validacao.procedimentos_avaliacao = { status: 'OK', … };
+    <span class="c">// RN02: status geral recalculado por código, o do modelo é ignorado</span>
+    const sts = CAMPOS.map(f =&gt; validacao[f]?.status);
+    validacao.status_geral = sts.includes('AUSENTE') ? 'REPROVADO'
+      : sts.includes('INCOMPLETO') ? 'PENDENTE' : 'OK';
+  }
+  out.push({ json: { 'Arquivo': fileName, 'Status Geral': …, 'Ementa': s('ementa'), 'Ementa Obs': o('ementa'), … } });
+  <span class="c">// Um JSON por plano: reprocessar o mesmo PDF sobrescreve, sem duplicar</span>
+  linha.binary = { data: { data: Buffer.from(JSON.stringify(linha.json, null, 2)).toString('base64'),
+                           fileName: fileName.replace(/\.pdf$/i, '') + '.json' } };
+}</code></pre>
+  <ul>
+    <li><b><code>itemMatching(index)</code>:</b> a resposta do HTTP não traz mais o nome do arquivo nem as contagens. Esse recurso do n8n busca o item correspondente num nó anterior (a "linhagem" do item).</li>
+    <li><b>Regex <code>/\{[\s\S]*\}/</code>:</b> pega o JSON mesmo se vier texto em volta (útil no Gemini, que pode cercar com markdown).</li>
+    <li><b>Nunca quebra o lote:</b> qualquer falha vira um registro ERRO com o motivo real (ex.: "timeout of 180000ms exceeded"), o que ajudou muito a diagnosticar.</li>
+    <li><b>Regras por cima do modelo:</b> é aqui que a divisão de trabalho acontece. É o diagrama de atividades do texto.</li>
+    <li><b>Atenção:</b> a RN04 só força OK quando há texto. Por isso o "Não Cadastrado!" do P05 passou como OK: era texto. É o falso negativo da análise de erros.</li>
+    <li><b>Observação geral:</b> é escrita pelo modelo <i>antes</i> das regras. Por isso às vezes ela fala "faltam referências" e o critério diz OK (18 de 24 planos). Correção proposta: gerar por código.</li>
+    <li><b>Saída:</b> registro de 29 campos + arquivo binário <code>&lt;plano&gt;.json</code>, gravado pelo nó Salvar Resultado em <code>/data/resultados</code>.</li>
+  </ul>
+
+  <h3>7. Workflow do dashboard</h3>
+<pre class="mermaid">
+flowchart LR
+  W1[Webhook GET /dashboard] --> L[Ler resultados/*.json] --> X[Extrair JSON] --> G[Gerar HTML] --> R1[Responder HTML]
+  W2[Webhook GET /pdf?arquivo=...] --> LP[Ler PDF da pasta planos] --> R2[Responder PDF inline]
+</pre>
+  <p class="file">dashboard-planos.json · nó Gerar HTML (trechos)</p>
+<pre><code>const total = rows.length;
+const ok = rows.filter(r =&gt; r['Status Geral'] === 'OK').length;
+const pendente = rows.filter(r =&gt; r['Status Geral'] === 'PENDENTE').length;
+const problema = total - ok - pendente; <span class="c">// REPROVADO + ERRO</span>
+
+const cor = (s) =&gt; s === 'OK' ? '#22c55e'
+  : (s === 'INCOMPLETO' || s === 'PENDENTE') ? '#eab308' : '#ef4444';
+
+<span class="c">// escapa todo texto vindo dos planos antes de pôr no HTML</span>
+const <span class="k">esc</span> = (v) =&gt; String(v ?? '').replace(/&amp;/g, '&amp;amp;').replace(/&lt;/g, '&amp;lt;').replace(/&gt;/g, '&amp;gt;');
+
+<span class="c">// nó Ler PDF: só o nome do arquivo, descarta qualquer caminho</span>
+fileSelector: "/data/planos/{{ String($json.query.arquivo || '').<span class="k">split(/[\\/]/).pop()</span> }}"</code></pre>
+  <ul>
+    <li><b>Gerado a cada acesso:</b> sempre mostra o que está na pasta de resultados.</li>
+    <li><b><code>esc()</code>:</b> evita que um texto do plano ou da observação seja interpretado como HTML (injeção de HTML/XSS).</li>
+    <li><b><code>&lt;details&gt;</code> e <code>&lt;summary&gt;</code>:</b> o cartão abre e fecha sem JavaScript.</li>
+    <li><b>Cor + texto:</b> o selo sempre escreve o status, não depende só da cor (acessibilidade, RNF09).</li>
+    <li><b>CSV:</b> gerado no próprio nó de código; é o arquivo usado na análise das métricas.</li>
+    <li><b><code>split(/[\\/]/).pop()</code>:</b> se alguém pedir <code>?arquivo=../../etc/senha</code>, sobra só <code>senha</code>. Impede sair da pasta de planos (<i>path traversal</i>).</li>
+  </ul>
+
+  <h3>8. Script de métricas: analise.py</h3>
+  <p class="file">dados/analise.py</p>
+<pre><code>def metricas(pares):
+    """pares = [(referencia, sistema)] com True = não conforme (classe positiva)."""
+    vp = sum(r and s for r, s in pares)
+    fp = sum((not r) and s for r, s in pares)
+    fn = sum(r and not s for r, s in pares)
+    vn = sum((not r) and not s for r, s in pares)
+    n = len(pares)
+    prec = vp / (vp + fp)
+    rec = vp / (vp + fn)
+    f1 = 2 * prec * rec / (prec + rec)
+    po = (vp + vn) / n
+    <span class="k">pe = ((vp + fp) * (vp + fn) + (fn + vn) * (fp + vn)) / n ** 2</span>
+    kappa = (po - pe) / (1 - pe)
+
+<span class="c"># oráculo: campo de horário vazio no PDF x sistema disse algo diferente de OK</span>
+pares = [(l['horario_texto_vazio'] == '1', l['Horário Atendimento'] != 'OK') for l in linhas]</code></pre>
+  <ul>
+    <li>INCOMPLETO e AUSENTE contam juntos como "não conforme".</li>
+    <li><code>pe</code> é a chance de concordar por acaso: (prob. dos dois dizerem "não conforme") + (prob. dos dois dizerem "conforme"), a partir dos totais de cada um.</li>
+    <li>Com a planilha do NDE preenchida, o mesmo script calcula as métricas de todos os critérios (<code>python dados/analise.py dados/anotacao_humana.csv</code>).</li>
+    <li><code>analise_semestres.py</code> faz o mesmo para os 120 planos e recalcula o oráculo com <code>pdftotext</code>: regex entre "Horário de Atendimento" e "Programa".</li>
+  </ul>
+</section>
+
+<!-- 8 -->
+<section id="resultados">
+  <div class="sechead"><h2>Resultados</h2><label><input type="checkbox" data-sec="resultados">Estudado</label></div>
+
+  <h3>Robustez: % de planos com ERRO por execução</h3>
+  <div class="bars" role="img" aria-label="Proporção de planos com erro por data">
+    <div class="row"><span>22/05 · 1ª versão</span><span class="track"><i class="f-aus" style="width:86.2%"></i></span><span class="v">86,2%</span></div>
+    <div class="row"><span>07/07 · seções, GPU</span><span class="track"><i class="f-aus" style="width:3.4%"></i></span><span class="v">3,4%</span></div>
+    <div class="row"><span>10/08</span><span class="track"><i class="f-aus" style="width:69%"></i></span><span class="v">69,0%</span></div>
+    <div class="row"><span>25/08</span><span class="track"><i class="f-aus" style="width:49.1%"></i></span><span class="v">49,1%</span></div>
+    <div class="row"><span>10/09 · regras</span><span class="track"><i class="f-aus" style="width:0%"></i></span><span class="v">0%</span></div>
+    <div class="row"><span>15/09 · notebook lento</span><span class="track"><i class="f-aus" style="width:17.2%"></i></span><span class="v">17,2%</span></div>
+    <div class="row"><span>19/10 · versão final</span><span class="track"><i class="f-aus" style="width:0%"></i></span><span class="v">0%</span></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Sintoma</th><th>Causa</th><th>Correção</th></tr></thead>
+    <tbody>
+      <tr><td>Resposta vazia / JSON truncado</td><td>Requisições simultâneas; o Ollama enfileirava e cortava</td><td>Blocos, 1 requisição por vez, 3 tentativas</td></tr>
+      <tr><td>JSON malformado</td><td>Modelo escrevia fora da sintaxe</td><td>Esquema JSON no <code>format</code></td></tr>
+      <tr><td>Resposta em outro idioma / sem relação</td><td>Prompt de ~5.100 tokens no contexto padrão de 4.096: cortado <b>sem erro</b></td><td><code>num_ctx</code> explícito (12.288, depois 8.192) e prompt menor</td></tr>
+      <tr><td>Timeout</td><td>Parte do modelo fora da GPU e equipamento lento</td><td>Contexto 8.192, FlashAttention, KV cache 8 bits, timeout 180 s</td></tr>
+    </tbody>
+  </table></div>
+  <p>A causa mais frequente foi a concorrência: todas as falhas de 22/05 e 10/08 e 55 das 57 de 25/08. A intermitência (poucas em 07/07, muitas em 10/08) indica falha que depende da carga, e não de planos específicos. O contexto cortado é o exemplo central: <b>falha de configuração que aparece como resposta plausível</b>, e não como erro. Em 15/09 a geração caiu de 18,1 para 5,6 tokens/s com a mesma configuração: problema do notebook (térmico ou economia de energia).</p>
+
+  <h3>Desempenho (19/10)</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Medida</th><th class="num">Mín.</th><th class="num">Máx.</th><th class="num">Média</th><th class="num">Mediana</th><th class="num">DP</th></tr></thead>
+    <tbody>
+      <tr><td>Páginas</td><td class="num">3</td><td class="num">5</td><td class="num">3,4</td><td class="num">3</td><td class="num">0,6</td></tr>
+      <tr><td>Caracteres</td><td class="num">4.520</td><td class="num">11.436</td><td class="num">7.048</td><td class="num">6.770</td><td class="num">1.700</td></tr>
+      <tr><td>Tokens do prompt</td><td class="num">2.481</td><td class="num">4.522</td><td class="num">3.248</td><td class="num">3.120</td><td class="num">558</td></tr>
+      <tr><td>Tokens da resposta</td><td class="num">250</td><td class="num">347</td><td class="num">274</td><td class="num">269</td><td class="num">18</td></tr>
+      <tr><td>Leitura do prompt (s)</td><td class="num">0,8</td><td class="num">11,3</td><td class="num">1,6</td><td class="num">1,2</td><td class="num">1,9</td></tr>
+      <tr><td>Geração (s)</td><td class="num">8,9</td><td class="num">12,3</td><td class="num">9,9</td><td class="num">9,8</td><td class="num">0,6</td></tr>
+    </tbody>
+  </table></div>
+  <p>A resposta quase não varia de tamanho porque o esquema fixa a estrutura. De 10/09 a 19/10: 18,1 → 27,6 tokens/s (+52%) e lote de 46 min → menos de 9 min, pela soma de contexto menor, FlashAttention e KV cache em 8 bits. Extrapolando 11,5 s por plano, centenas de planos de um campus cabem em menos de uma hora, de madrugada.</p>
+
+  <h3>O que o sistema encontrou em 2024/1 (19/10)</h3>
+  <p><span class="chip ok">OK</span> 11 (37,9%) · <span class="chip inc">PENDENTE</span> 3 (10,3%) · <span class="chip aus">REPROVADO</span> 15 (51,7%).</p>
+  <ul>
+    <li>Conformes em todos os planos: identificação, objetivo geral, metodologia, procedimentos de avaliação, cronograma e avaliações.</li>
+    <li><b>Horário de atendimento:</b> ausente em 15, incompleto em 1. Todos os 15 reprovados têm o horário ausente; em 9 é o único problema.</li>
+    <li><b>Referências:</b> 5 incompletos (3 planos com 4 complementares, 1 com nenhuma, 1 com 5 básicas e só 3 complementares).</li>
+    <li>Pontuais: objetivos específicos (3), ementa, conteúdo programático e coerência (1 cada).</li>
+  </ul>
+
+  <h3>Concordância com o oráculo (horário de atendimento)</h3>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th class="num">Sistema: não conforme</th><th class="num">Sistema: conforme</th><th class="num">Total</th></tr></thead>
+    <tbody>
+      <tr><td><b>Oráculo: vazio</b></td><td class="num">15 (VP)</td><td class="num">0 (FN)</td><td class="num">15</td></tr>
+      <tr><td><b>Oráculo: preenchido</b></td><td class="num">1 (FP)</td><td class="num">13 (VN)</td><td class="num">14</td></tr>
+      <tr><td><b>Total</b></td><td class="num">16</td><td class="num">13</td><td class="num">29</td></tr>
+    </tbody>
+  </table></div>
+  <p>Faça a conta uma vez à mão, para conseguir explicar o Kappa se pedirem:</p>
+  <div class="formula">Precisão = 15 / (15+1)            = 0,938
+Recall   = 15 / (15+0)            = 1,000
+F1       = 2·0,938·1 / (0,938+1)  = 0,968
+pₒ       = (15+13) / 29           = 0,966   (acurácia)
+pₑ       = (16·15 + 13·14) / 29²  = 422/841 = 0,502
+κ        = (0,966 − 0,502) / (1 − 0,502) = 0,931</div>
+  <p><b>Em palavras:</b> pₑ é quanto os dois concordariam chutando com as mesmas proporções. O Kappa diz quanto da concordância que <i>sobra</i> além do acaso foi atingida: 93%.</p>
+  <div class="box key"><span class="tag">O caso P19</span><p>O único FP diz "conforme horário disponibilizado publicamente", sem dia nem hora. Pela regra do critério ele <b>é</b> não conforme; o oráculo só vê se o campo está vazio. Pela regra, o sistema acertou a conformidade dos 29 planos. O erro foi de <b>categoria</b>: deu AUSENTE onde devia ser INCOMPLETO (e o P21, vazio, recebeu INCOMPLETO em vez de AUSENTE).</p></div>
+
+  <h3>Análise de erros (demais critérios)</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Plano</th><th>Critério</th><th>Sistema</th><th>No PDF</th><th>Veredito</th></tr></thead>
+    <tbody>
+      <tr><td>P05</td><td>Obj. específicos</td><td><span class="chip aus">AUSENTE</span></td><td>"Não Cadastrado!"</td><td>Correto</td></tr>
+      <tr><td>P05</td><td>Conteúdo progr.</td><td><span class="chip inc">INCOMPLETO</span></td><td>"Não Cadastrado!"</td><td>Problema real; devia ser AUSENTE</td></tr>
+      <tr><td>P05</td><td>Coerência</td><td><span class="chip inc">INCOMPLETO</span></td><td>Sem objetivos para comparar</td><td>Correto</td></tr>
+      <tr><td>P05</td><td>Objetivo geral</td><td><span class="chip ok">OK</span></td><td>"Não Cadastrado!"</td><td><b>Falso negativo (da regra RN04)</b></td></tr>
+      <tr><td>P20, P21</td><td>Obj. específicos</td><td><span class="chip inc">INCOMPLETO</span></td><td>Parágrafo único, sem específicos</td><td>Correto</td></tr>
+      <tr><td>P27</td><td>Ementa</td><td><span class="chip inc">INCOMPLETO</span></td><td>"A cadastrar"</td><td>Problema real; devia ser AUSENTE</td></tr>
+      <tr><td>P11, P23, P25, P28, P29</td><td>Referências</td><td><span class="chip inc">INCOMPLETO</span></td><td>Contagens conferidas</td><td>Correto</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid2">
+    <div class="box"><span class="tag">Fragilidade 1</span><p><b>INCOMPLETO × AUSENTE oscila.</b> P20 e P21 são quase idênticos; um ficou REPROVADO e outro PENDENTE. O modelo acerta <i>se</i> há problema, erra mais a <i>categoria</i>, e a categoria muda o status do plano.</p></div>
+    <div class="box"><span class="tag">Fragilidade 2</span><p><b>Falso negativo da regra.</b> "Preenchido é conforme" aceitou o "Não Cadastrado!" do P05. Foi o único caso no corpus. As regras também precisam ser validadas.</p></div>
+    <div class="box"><span class="tag">Fragilidade 3</span><p><b>Observação geral contraditória.</b> Escrita pelo modelo antes das regras, menciona problema de referências em 18 de 24 planos que estão OK nesse critério. Não muda status, mas confunde.</p></div>
+  </div>
+
+  <h3>Ampliação: 120 planos de 4 semestres (04/11)</h3>
+  <div class="bars" role="img" aria-label="Status geral por semestre">
+    <div class="cap"><span><i class="sw f-ok"></i>OK</span><span><i class="sw f-inc"></i>Pendente</span><span><i class="sw f-aus"></i>Reprovado</span></div>
+    <div class="row"><span>2024/1 (29)</span><span class="track"><i class="f-ok" style="width:37.9%"></i><i class="f-inc" style="width:13.8%"></i><i class="f-aus" style="width:48.3%"></i></span><span class="v">48%</span></div>
+    <div class="row"><span>2024/2 (34)</span><span class="track"><i class="f-ok" style="width:35.3%"></i><i class="f-inc" style="width:23.5%"></i><i class="f-aus" style="width:41.2%"></i></span><span class="v">41%</span></div>
+    <div class="row"><span>2025/1 (29)</span><span class="track"><i class="f-ok" style="width:17.2%"></i><i class="f-inc" style="width:17.2%"></i><i class="f-aus" style="width:65.5%"></i></span><span class="v">66%</span></div>
+    <div class="row"><span>2025/2 (28)</span><span class="track"><i class="f-ok" style="width:28.6%"></i><i class="f-inc" style="width:14.3%"></i><i class="f-aus" style="width:57.1%"></i></span><span class="v">57%</span></div>
+    <div class="cap">Número à direita: % de reprovados. Contagens: 11/4/14 · 12/8/14 · 5/5/19 · 8/4/16. Total 36 / 21 / 63.</div>
+  </div>
+  <div class="bars" role="img" aria-label="Planos não conformes por critério nos 120 planos">
+    <div class="cap"><span><i class="sw f-inc"></i>Incompleto</span><span><i class="sw f-aus"></i>Ausente</span><span>Escala: 0 a 120 planos</span></div>
+    <div class="row"><span>Horário atend.</span><span class="track"><i class="f-inc" style="width:5.83%"></i><i class="f-aus" style="width:51.67%"></i></span><span class="v">69</span></div>
+    <div class="row"><span>Referências</span><span class="track"><i class="f-inc" style="width:14.17%"></i></span><span class="v">17</span></div>
+    <div class="row"><span>Obj. específicos</span><span class="track"><i class="f-inc" style="width:12.5%"></i><i class="f-aus" style="width:0.83%"></i></span><span class="v">16</span></div>
+    <div class="row"><span>Avaliações</span><span class="track"><i class="f-inc" style="width:5%"></i><i class="f-aus" style="width:0.83%"></i></span><span class="v">7</span></div>
+    <div class="row"><span>Ementa</span><span class="track"><i class="f-inc" style="width:5%"></i></span><span class="v">6</span></div>
+    <div class="row"><span>Proc. avaliação</span><span class="track"><i class="f-inc" style="width:3.33%"></i></span><span class="v">4</span></div>
+    <div class="row"><span>Coerência</span><span class="track"><i class="f-inc" style="width:2.5%"></i></span><span class="v">3</span></div>
+    <div class="row"><span>Conteúdo progr.</span><span class="track"><i class="f-aus" style="width:1.67%"></i></span><span class="v">2</span></div>
+    <div class="row"><span>Metodologia</span><span class="track"><i class="f-inc" style="width:0.83%"></i></span><span class="v">1</span></div>
+    <div class="row"><span>Cronograma</span><span class="track"><i class="f-inc" style="width:0.83%"></i></span><span class="v">1</span></div>
+    <div class="row"><span>Identificação</span><span class="track"></span><span class="v">0</span></div>
+    <div class="row"><span>Objetivo geral</span><span class="track"></span><span class="v">0</span></div>
+    <div class="cap">Fonte: dados/validacoes_2026-11-04.csv.</div>
+  </div>
+  <h3>A novidade: link da página de PTD no lugar do horário</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Conteúdo do campo (não conformes)</th><th class="num">24/1</th><th class="num">24/2</th><th class="num">25/1</th><th class="num">25/2</th><th class="num">Total</th></tr></thead>
+    <tbody>
+      <tr><td>Vazio</td><td class="num">15</td><td class="num">8</td><td class="num">5</td><td class="num">7</td><td class="num">35</td></tr>
+      <tr><td>Endereço da página de PTD</td><td class="num">0</td><td class="num">6</td><td class="num">13</td><td class="num">10</td><td class="num">29</td></tr>
+      <tr><td>"Conforme horário divulgado"</td><td class="num">1</td><td class="num">1</td><td class="num">3</td><td class="num">0</td><td class="num">5</td></tr>
+      <tr><td><b>Total</b></td><td class="num"><b>16</b></td><td class="num"><b>15</b></td><td class="num"><b>21</b></td><td class="num"><b>17</b></td><td class="num"><b>69</b></td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Efeito no oráculo:</b> nos 120, recall segue 100%, mas a precisão cai para 50,7% e o Kappa para 0,47, porque os 34 campos com referência externa contam como FP. Conferidos um a um, nenhum informa dia ou hora: pela regra, o sistema acertou os 120. Mas em 33 dos 34 deu AUSENTE em vez de INCOMPLETO. Lição: <b>um oráculo válido num semestre pode deixar de valer quando a prática muda</b>.</li>
+    <li><b>Efeito normativo:</b> a Organização Didática não diz se o link vale. É decisão do NDE, não técnica. Se aceitar: reprovados 63 → 30, conformes 36 → 63. Ajustar é mudar a regra no prompt.</li>
+    <li><b>Reprodutibilidade:</b> os 29 de 2024/1 rodaram de novo; 374 de 377 classificações iguais (99,2%). As 3 diferenças foram INCOMPLETO × AUSENTE e mudaram o P20 de REPROVADO para PENDENTE (por isso 2024/1 aparece com 14 reprovados nessa execução, e não 15).</li>
+    <li><b>Desempenho pior:</b> GPU dividida com outros programas, 14% do modelo na CPU (contra 8%), 30 a 60 s por plano (média de 46 s). 55 timeouts na primeira tentativa, reprocessados com 900 s. 6 PDFs digitalizados sem texto ficaram de fora (sem OCR).</li>
+  </ul>
+</section>
+
+<!-- 9 -->
+<section id="conclusao">
+  <div class="sechead"><h2>Conclusão e limitações</h2><label><input type="checkbox" data-sec="conclusao">Estudado</label></div>
+  <h3>Resposta ao problema de pesquisa</h3>
+  <div class="grid2">
+    <div class="box"><span class="tag">Viabilidade técnica</span><p>Lote completo sem falhas, em menos de 9 min, num notebook com 6 GB, sem custo por requisição. Robustez veio da engenharia, não do modelo.</p></div>
+    <div class="box"><span class="tag">Qualidade da triagem</span><p>Nenhuma não conformidade verificável deixou de ser apontada; todos os apontamentos conferidos eram reais. Fragilidade: a categoria INCOMPLETO × AUSENTE.</p></div>
+    <div class="box"><span class="tag">Regras × modelo</span><p>Contagem por código ficou exata; nos critérios interpretativos todos os apontamentos se confirmaram. Mas a regra simples demais gerou o único falso negativo.</p></div>
+    <div class="box"><span class="tag">Gestão do curso</span><p>Diagnóstico agregado: horário de atendimento falta em mais da metade dos planos nos quatro semestres. Difícil de ver plano a plano.</p></div>
+  </div>
+  <h3>Limitações (saiba listar todas)</h3>
+  <ol class="steps">
+    <li><b>Sem referência humana completa:</b> oráculo em um critério + conferência dos apontamentos. Mede precisão, mas não o recall nos critérios interpretativos (uma metodologia ruim marcada OK não seria detectada).</li>
+    <li><b>Alcance do corpus:</b> avaliação detalhada em 1 semestre; ampliação em 1 curso, 1 sistema de origem; 6 digitalizados não processados.</li>
+    <li><b>Dependência do formato do SIGAA:</b> a segmentação usa os rótulos das seções.</li>
+    <li><b>Instabilidade INCOMPLETO × AUSENTE</b>, que muda o status geral.</li>
+    <li><b>Controle de concorrência sensível ao equipamento:</b> com inferência lenta, os planos enfileirados estouram o timeout.</li>
+    <li><b>Sem avaliação com usuários:</b> utilidade percebida e tempo economizado não foram medidos.</li>
+  </ol>
+  <h3>Trabalhos futuros</h3>
+  <ul>
+    <li>Executar o protocolo de anotação com o NDE e ampliar para outros cursos.</li>
+    <li><b>AUSENTE por regra</b> para seções vazias ou com texto provisório ("Não Cadastrado!", "A cadastrar"): elimina o falso negativo e boa parte da instabilidade.</li>
+    <li>Gerar a observação geral por código, a partir dos status finais.</li>
+    <li>Fazer o fluxo esperar cada resposta antes de enviar o próximo plano.</li>
+    <li>OCR para os planos digitalizados.</li>
+    <li>RAG com o PPC e as ementas oficiais; comparar modelos maiores, locais e externos.</li>
+    <li>Notificar docentes e integrar a validação ao cadastro do plano no SIGAA, com estudo de usuários.</li>
+  </ul>
+  <div class="box key"><span class="tag">Frase de fechamento</span><p>O sistema é viável como ferramenta de triagem: aponta os planos e os itens que precisam de revisão, e quem decide é o avaliador. A confiabilidade veio muito mais da engenharia em torno do modelo do que do modelo em si.</p></div>
+</section>
+
+<!-- 10 -->
+<section id="banca">
+  <div class="sechead"><h2>Perguntas da banca</h2><label><input type="checkbox" data-sec="banca">Estudado</label></div>
+  <p>Tente responder em voz alta antes de abrir. As marcadas com <span class="hint">sugerida</span> vão além do que está escrito no TCC: são respostas possíveis, use com cuidado.</p>
+
+  <h3>Escolhas técnicas</h3>
+  <div class="qlist">
+    <details><summary>Por que não usar ChatGPT ou Gemini?</summary><div><p>LGPD e custo: os planos ficam na instituição e não há cobrança por requisição (RNF01). Mesmo assim o sistema já gera o payload do Gemini (RF13): trocar é mudar URL, chave e corpo do nó HTTP.</p></div></details>
+    <details><summary>Por que o Qwen2.5 7B?</summary><div><p>Pesos abertos (Apache 2.0), suporte ao português, ênfase declarada em saída JSON e contexto longo. Em Q4_K_M ocupa ~4,7 GB e cabe na GPU de 6 GB. O README registra que ele foi melhor que o llama3.2 em português e em JSON.</p></div></details>
+    <details><summary>Por que não fazer fine-tuning?</summary><div><p>As técnicas usadas atuam em torno do modelo, sem mexer nos pesos, e funcionam com um modelo aberto local. As regras cabem no prompt (aprendizado em contexto), e não havia um conjunto rotulado para treinar: nem a anotação do NDE para avaliar coube no prazo.</p></div></details>
+    <details><summary>Por que não usou RAG?</summary><div><p>RAG compensa quando o conhecimento não cabe no prompt. Aqui são 12 regras curtas, poucas centenas de tokens. Colocá-las direto tem o mesmo efeito, com menos componentes e sem o risco da busca não trazer uma regra. RAG entra quando for consultar o PPC inteiro.</p></div></details>
+    <details><summary>Como a saída estruturada funciona de verdade?</summary><div><p>O esquema JSON vai no parâmetro <code>format</code>. Na decodificação, a cada token, o Ollama só permite os tokens que mantêm a saída válida para aquele esquema. Então os 12 campos existem e o status só pode ser OK, INCOMPLETO ou AUSENTE. Isso garante a <i>forma</i>; o <i>julgamento</i> continua sendo do modelo e precisa ser medido.</p></div></details>
+    <details><summary>Por que contar referências e calcular o status geral por código?</summary><div><p>LLMs erram operações exatas: nas primeiras iterações o modelo errava contagens de linhas de tabela. E o status geral é uma regra fixa (RN02); deixar o modelo decidir só abre espaço para inconsistência. Por isso o código sobrescreve o que o modelo disse nesses pontos.</p></div></details>
+    <details><summary>Por que temperatura 0,1 e não 0?</summary><div><p>0,1 deixa as respostas praticamente determinísticas, que é o que uma verificação precisa: o mesmo documento recebe a mesma avaliação (99,2% de repetição medida). O TCC não comparou com 0; seria um experimento simples de fazer.</p><span class="hint">sugerida</span></div></details>
+    <details><summary>Temperatura 0,1 não deveria dar sempre o mesmo resultado? E o P20 e P21?</summary><div><p>Para o mesmo prompt, praticamente sim. Mas P20 e P21 têm prompts diferentes em outras seções (o cronograma, por exemplo), e isso basta para mudar a escolha entre INCOMPLETO e AUSENTE. A solução proposta é tirar essa decisão do modelo: AUSENTE por regra para campos vazios e provisórios.</p></div></details>
+    <details><summary>Por que contexto de 8.192 tokens?</summary><div><p>O padrão do Ollama (4.096) cortava o prompt em silêncio. Subi para 12.288, mas o KV cache cresce com o contexto e não cabia bem na GPU. Depois da segmentação ancorada, o maior prompt medido ficou em ~4,4 k tokens + ~300 de resposta, e 8.192 sobra e cabe na GPU, o que também deixou a geração mais rápida.</p></div></details>
+    <details><summary>Por que n8n e não um programa em Python?</summary><div><p>O n8n permite montar o pipeline inteiro com nós prontos (agendamento, leitura de arquivos, HTTP, webhooks) e código JavaScript onde precisa, sem construir uma aplicação do zero. O histórico de execuções, que mostra entrada e saída de cada nó, foi essencial para depurar e reconstruir a evolução do sistema. E a coordenação consegue ver o fluxo visualmente.</p><span class="hint">sugerida</span></div></details>
+    <details><summary>Por que arquivos JSON e não um banco de dados?</summary><div><p>Elimina a infraestrutura de banco e credenciais externas. Um arquivo por plano, sobrescrito a cada validação, sempre reflete o resultado mais recente sem duplicar. Para filtrar e compartilhar, o dashboard exporta CSV, que abre em qualquer planilha.</p></div></details>
+    <details><summary>Por que processar em blocos de 10?</summary><div><p>Cada bloco é gravado antes do próximo começar (RNF07). Se algo cair no meio do lote, os resultados já obtidos não se perdem.</p></div></details>
+    <details><summary>E se o SIGAA mudar o formato do PDF?</summary><div><p>A segmentação por rótulos teria de ser revista. Está registrada como limitação. Os padrões ficam todos num único array (<code>sectionDefs</code>), então a manutenção é localizada.</p></div></details>
+    <details><summary>O sistema é seguro?</summary><div><p>Modelo local, nenhum documento sai da instituição. O n8n só acessa <code>/data</code>, e a pasta de planos é montada só leitura. O dashboard escapa todo texto antes de pôr no HTML e o webhook de PDF descarta qualquer caminho do nome do arquivo, o que impede ler fora da pasta. Ressalva: o dashboard não tem login próprio; é para rede interna.</p><span class="hint">sugerida</span></div></details>
+  </div>
+
+  <h3>Metodologia e resultados</h3>
+  <div class="qlist">
+    <details><summary>Por que não avaliaram com humanos?</summary><div><p>O protocolo, a planilha de anotação e o script estão prontos (Apêndice), mas a anotação pelo NDE não coube no prazo. É a primeira limitação e o primeiro trabalho futuro. Para compensar em parte: oráculo estrutural no horário de atendimento e conferência manual de todos os apontamentos.</p></div></details>
+    <details><summary>Por que o oráculo só existe para o horário de atendimento?</summary><div><p>É o único critério em que a presença de conteúdo pode ser verificada de forma objetiva no texto: no SIGAA o rótulo "Horário de Atendimento" é seguido direto pela seção "Programa". Critérios como metodologia ou coerência exigem julgamento, então a referência adequada é humana.</p></div></details>
+    <details><summary>Qual métrica importa mais: precisão ou recall?</summary><div><p>Recall. Numa triagem, um falso negativo deixa passar um plano irregular; um falso positivo só custa uma revisão humana. O sistema teve recall de 100% no critério com oráculo.</p></div></details>
+    <details><summary>Por que usar Kappa e não só acurácia?</summary><div><p>A acurácia pode ser alta só por acaso quando uma classe domina. O Kappa desconta a concordância esperada ao acaso. Deu 0,93, "quase perfeita" na escala de Landis e Koch.</p></div></details>
+    <details><summary>A análise de erros só confere os apontamentos. Não é enviesada?</summary><div><p>Sim, e o texto diz isso: ela estima a precisão dos apontamentos, mas não o recall nos critérios interpretativos. Um plano com metodologia ruim marcado OK não apareceria. Por isso a anotação completa pelo NDE é o próximo passo.</p></div></details>
+    <details><summary>Por que a precisão caiu para 50,7% nos 120 planos?</summary><div><p>A prática mudou: 34 campos passaram a ter só um link ou "conforme horário divulgado". O oráculo vê o campo preenchido e conta como conforme. Conferidos um a um, nenhum informa dia ou hora, então pela regra o sistema acertou todos. Mostra que um oráculo estrutural pode deixar de valer.</p></div></details>
+    <details><summary>O link da página de PTD não deveria valer como horário?</summary><div><p>Talvez; é decisão do NDE, não do sistema. A regra atual exige dia ou horário. Se o link for aceito, basta mudar a regra no prompt, e os reprovados caem de 63 para 30.</p></div></details>
+    <details><summary>Por que o desempenho piorou na execução ampliada?</summary><div><p>Outros programas usando a GPU: 14% do modelo foi para a CPU (contra 8%) e cada plano levou em média 46 s. Isso expôs que o fluxo envia um plano por segundo sem esperar a resposta; com a máquina lenta, os últimos do bloco estouram o timeout (55 reprocessados). Está nos trabalhos futuros.</p></div></details>
+    <details><summary>Como você sabe que o contexto estava sendo cortado se não dava erro?</summary><div><p>Pelos sintomas: respostas em outro idioma e JSON sem relação com o pedido. Comparando o tamanho do prompt (~5.100 tokens) com o contexto padrão do Ollama (4.096), ficou claro que o excesso era descartado. Os metadados de tokens do Ollama e o histórico do n8n confirmaram.</p></div></details>
+    <details><summary>O sistema economiza tempo?</summary><div><p>Não foi medido. O que se mostrou é que ele aponta corretamente onde olhar. Medir o tempo economizado depende de um estudo com usuários, que está nos trabalhos futuros.</p></div></details>
+    <details><summary>O sistema pode substituir o NDE?</summary><div><p>Não, e não é o objetivo. Ele faz triagem; a decisão é humana (RN07). Cada apontamento tem justificativa e link para o PDF, seguindo Shneiderman e Amershi. E há decisões que são normativas, como aceitar o link da página de PTD.</p></div></details>
+    <details><summary>Por que estudo de caso? Dá para generalizar?</summary><div><p>Estudo de caso investiga um fenômeno no contexto real (Yin), e a unidade de análise é o par plano–critério. A generalização é limitada: um curso e um sistema de origem. Mas a arquitetura não depende do curso; depende do formato do SIGAA, que é o mesmo da instituição.</p></div></details>
+    <details><summary>Qual é a contribuição do trabalho?</summary><div><p>(1) Um sistema implementado e avaliado numa área em que a literatura é lacuna ou só conceitual; (2) a evidência de que a confiabilidade vem da engenharia em torno do LLM, com a divisão regras × modelo; (3) um diagnóstico útil para o curso (horário de atendimento); (4) código, dados e protocolo abertos no repositório.</p></div></details>
+  </div>
+</section>
+
+<!-- 11 -->
+<section id="autoteste">
+  <div class="sechead"><h2>Autoteste</h2><label><input type="checkbox" data-sec="autoteste">Estudado</label></div>
+  <p>Respostas curtas. Se errar mais de três, releia a seção indicada.</p>
+  <div class="qlist">
+    <details><summary>Qual nó recorta as seções e com que técnica?</summary><div><p>Separar Texto por Tópicos, com regex ancorada no início da linha (<code>^</code> + flag <code>m</code>). → Código §3</p></div></details>
+    <details><summary>Quais 3 critérios são decididos por regra?</summary><div><p>Objetivo geral, objetivos específicos e referências. → Metodologia</p></div></details>
+    <details><summary>Qual parâmetro do Ollama recebe o esquema JSON?</summary><div><p><code>format</code>. → Código §4</p></div></details>
+    <details><summary>Qual era o contexto padrão e qual ficou?</summary><div><p>4.096 → 8.192 tokens (passou por 12.288). → Resultados</p></div></details>
+    <details><summary>Qual foi a causa mais frequente de falha?</summary><div><p>Requisições simultâneas, que geravam JSON vazio ou truncado. → Resultados</p></div></details>
+    <details><summary>Quando um plano é PENDENTE?</summary><div><p>Algum critério INCOMPLETO e nenhum AUSENTE. → Metodologia</p></div></details>
+    <details><summary>Quem calcula o status geral: o modelo ou o código?</summary><div><p>O código (RN02), no Parsear Validação. O do modelo é ignorado. → Código §6</p></div></details>
+    <details><summary>VP, FP, FN, VN do horário em 2024/1?</summary><div><p>15, 1, 0, 13. → Resultados</p></div></details>
+    <details><summary>Qual plano é o falso positivo e por que não é erro de verdade?</summary><div><p>P19: "conforme horário disponibilizado publicamente", sem dia nem hora. Pela regra ele é não conforme. → Resultados</p></div></details>
+    <details><summary>Qual plano é o falso negativo e de quem é a culpa?</summary><div><p>P05, objetivo geral com "Não Cadastrado!". Culpa da regra RN04 (preenchido = OK). → Resultados</p></div></details>
+    <details><summary>Por que a observação geral contradiz o critério de referências?</summary><div><p>Ela é escrita pelo modelo antes das regras determinísticas. → Código §6</p></div></details>
+    <details><summary>O que <code>split(/[\\/]/).pop()</code> protege?</summary><div><p>Impede path traversal no webhook de PDF: só o nome do arquivo é usado. → Código §7</p></div></details>
+    <details><summary>Por que a pasta de planos é montada com <code>:ro</code>?</summary><div><p>Somente leitura: o sistema nunca altera os PDFs (segurança, RNF02). → Código §1</p></div></details>
+    <details><summary>Quantos planos falham no horário nos 120, e quantos só nisso?</summary><div><p>69, e 43 só nisso. → Resultados</p></div></details>
+    <details><summary>Qual a fragilidade do nó HTTP exposta em novembro?</summary><div><p>Envia 1 plano por segundo sem esperar a resposta; com inferência lenta, os últimos estouram o timeout de 180 s. → Código §5</p></div></details>
+    <details><summary>Três otimizações que levaram de 18,1 a 27,6 tokens/s?</summary><div><p>Contexto menor (12.288 → 8.192), FlashAttention e KV cache em 8 bits. → Resultados</p></div></details>
+  </div>
+  <p class="src">Fontes: monografia em <code>tcc-final/conteudo/</code>, roteiro em <code>tcc-final/apresentacao/roteiro.md</code>, código em <code>tcc-final/codigo/</code>, workflows e <code>docker-compose.yml</code> na raiz do repositório, dados em <code>tcc-final/dados/</code>.</p>
+</section>
+</main>
+</div>
+
+<script>
+(function () {
+  var KEY = 'guia-defesa-estudado';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+  var boxes = document.querySelectorAll('input[data-sec]');
+  function render() {
+    var done = 0;
+    boxes.forEach(function (b) {
+      var on = !!state[b.dataset.sec];
+      b.checked = on;
+      if (on) done++;
+      var link = document.querySelector('#toc a[href="#' + b.dataset.sec + '"]');
+      if (link) link.classList.toggle('done', on);
+    });
+    document.getElementById('progtxt').textContent = done + ' de ' + boxes.length + ' seções estudadas';
+    document.getElementById('progbar').style.width = (100 * done / boxes.length) + '%';
+  }
+  boxes.forEach(function (b) {
+    b.addEventListener('change', function () {
+      state[b.dataset.sec] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
